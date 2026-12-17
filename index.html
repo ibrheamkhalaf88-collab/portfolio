@@ -521,7 +521,8 @@
       gap: 20px;
     }
 
-    .work-item:nth-child(n+3):nth-child(-n+5) {
+    .work-item:nth-child(n+3):nth-child(-n+5),
+    .work-item:nth-child(n+6):nth-child(even):last-child {
       grid-column: 1 / -1;
       display: grid;
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -1085,7 +1086,8 @@
         display: none;
       }
 
-      .work-item:nth-child(n+3):nth-child(-n+5) {
+      .work-item:nth-child(n+3):nth-child(-n+5),
+      .work-item:nth-child(n+6):nth-child(even):last-child {
         display: flex;
       }
 
@@ -1229,11 +1231,11 @@
               <div class="card-list">
                 <div class="card-item stat">
                   <span class="card-label" data-ar="مشاريع مختارة" data-en="Selected projects">مشاريع مختارة</span>
-                  <span class="card-value"><svg class="vnum" viewBox="0 0 64 84" role="img" aria-label="9"><text x="32" y="68" text-anchor="middle">9</text></svg></span>
+                  <span class="card-value"><svg class="vnum" viewBox="0 0 64 84" role="img" aria-label="10"><text x="32" y="68" text-anchor="middle">10</text></svg></span>
                 </div>
                 <div class="card-item stat">
                   <span class="card-label" data-ar="بروابط مباشرة" data-en="With live links">بروابط مباشرة</span>
-                  <span class="card-value"><svg class="vnum" viewBox="0 0 64 84" role="img" aria-label="6"><text x="32" y="68" text-anchor="middle">6</text></svg></span>
+                  <span class="card-value"><svg class="vnum" viewBox="0 0 64 84" role="img" aria-label="7"><text x="32" y="68" text-anchor="middle">7</text></svg></span>
                 </div>
                 <div class="card-item wide">
                   <span class="card-label" data-ar="التخصص" data-en="Focus">التخصص</span>
@@ -1439,11 +1441,35 @@
             </div>
           </article>
           <article class="work-item">
+            <a class="work-preview" href="https://zain-pharmacy.pages.dev" target="_blank" rel="noopener" aria-label="Zain Pharmacy">
+              <div class="work-panel"><i class="ti ti-first-aid-kit"></i><span>Client Project</span></div>
+            </a>
+            <div class="work-content">
+              <span class="work-index">07 / ZAIN PHARMACY</span>
+              <h3 class="work-title" data-ar="ZAIN PHARMACY" data-en="ZAIN PHARMACY">ZAIN PHARMACY</h3>
+              <p class="work-desc" data-ar="موقع ونظام إدارة لصيدلية زين في غزة (مشروع لعميل حقيقي): عرض منتجات، لوحة تحكم للإدارة والفروع، ونشر تلقائي ومراقبة على Cloudflare" data-en="Website and management system for Zain Pharmacy in Gaza (real client project): product catalog, admin dashboard for staff and branches, with automated deploys and monitoring on Cloudflare">
+                موقع ونظام إدارة لصيدلية زين في غزة (مشروع لعميل حقيقي): عرض منتجات، لوحة تحكم للإدارة والفروع، ونشر تلقائي ومراقبة على Cloudflare
+              </p>
+              <div class="work-tags">
+                <span class="work-tag">JavaScript</span>
+                <span class="work-tag">Cloudflare Pages</span>
+                <span class="work-tag">GitHub Actions</span>
+                <span class="work-tag">RTL</span>
+              </div>
+              <div class="work-links">
+                <a class="work-link" href="https://zain-pharmacy.pages.dev" target="_blank">
+                  <span data-ar="عرض مباشر" data-en="Live Preview">عرض مباشر</span>
+                  <i class="ti ti-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="work-item">
             <a class="work-preview" href="https://github.com/ibrheamkhalaf88-collab/telegram-order-bot" target="_blank" rel="noopener" aria-label="Telegram Order Bot">
               <div class="work-panel"><i class="ti ti-brand-telegram"></i><span>Telegram Bot</span></div>
             </a>
             <div class="work-content">
-              <span class="work-index">07 / TELEGRAM ORDER BOT</span>
+              <span class="work-index">08 / TELEGRAM ORDER BOT</span>
               <h3 class="work-title" data-ar="TELEGRAM ORDER BOT" data-en="TELEGRAM ORDER BOT">TELEGRAM ORDER BOT</h3>
               <p class="work-desc" data-ar="بوت طلبات متكامل مع سلة مشتريات، تأكيد طلبات، إشعارات فورية للمسؤول، ولوحة تحكم للإدارة" data-en="Complete order bot with cart, order confirmation, instant admin notifications, and management dashboard">
                 بوت طلبات متكامل مع سلة مشتريات، تأكيد طلبات، إشعارات فورية للمسؤول، ولوحة تحكم للإدارة
@@ -1467,7 +1493,7 @@
               <div class="work-panel"><i class="ti ti-building-hospital"></i><span>Pharmacy System</span></div>
             </a>
             <div class="work-content">
-              <span class="work-index">08 / SALLAQ PHARMACY</span>
+              <span class="work-index">09 / SALLAQ PHARMACY</span>
               <h3 class="work-title" data-ar="SALLAQ PHARMACY" data-en="SALLAQ PHARMACY">SALLAQ PHARMACY</h3>
               <p class="work-desc" data-ar="نظام إدارة صيدلية شامل مع مخزون، مبيعات، وصفات، تقارير، وواجهة عربية RTL احترافية" data-en="Complete pharmacy management system with inventory, sales, prescriptions, reports, and professional Arabic RTL interface">
                 نظام إدارة صيدلية شامل مع مخزون، مبيعات، وصفات، تقارير، واجهة عربية RTL احترافية
@@ -1491,7 +1517,7 @@
               <div class="work-panel"><i class="ti ti-pill"></i><span>Pharmacy Website</span></div>
             </a>
             <div class="work-content">
-              <span class="work-index">09 / PHARMACY SITE</span>
+              <span class="work-index">10 / PHARMACY SITE</span>
               <h3 class="work-title" data-ar="PHARMACY SITE" data-en="PHARMACY SITE">PHARMACY SITE</h3>
               <p class="work-desc" data-ar="موقع صيدلية عصري مع عرض منتجات، طلب أونلاين، حجز أدوية، وتصميم نظيف وسريع" data-en="Modern pharmacy website with product display, online ordering, medicine reservation, clean and fast design">
                 موقع صيدلية عصري مع عرض منتجات، طلب أونلاين، حجز أدوية، وتصميم نظيف وسريع
@@ -1753,45 +1779,6 @@
           <article class="journey-card">
             <div class="journey-marker">
               <div class="journey-icon">
-                <i class="ti ti-gamepad" style="font-size: 22px;"></i>
-              </div>
-              <div class="journey-line"></div>
-            </div>
-            <div class="journey-content">
-              <div class="journey-year" data-ar="شغف الألعاب" data-en="Gaming Era">شغف الألعاب</div>
-              <h3 class="journey-title" data-ar="نادي فورسيه (Forsia)" data-en="Forsia Club">نادي فورسيه</h3>
-              <p class="journey-desc" data-ar="مجتمع ألعاب تنافسية، تعلمت الاستراتيجية، العمل الجماعي، والتفكير السريع تحت الضغط" data-en="Competitive gaming community, learned strategy, teamwork, and quick thinking under pressure">
-                مجتمع ألعاب تنافسية، تعلمت الاستراتيجية، العمل الجماعي، والتفكير السريع تحت الضغط
-              </p>
-              <div class="journey-skills">
-                <span class="journey-skill" data-ar="Strategy" data-en="Strategy">Strategy</span>
-                <span class="journey-skill" data-ar="Teamwork" data-en="Teamwork">Teamwork</span>
-                <span class="journey-skill" data-ar="Quick Thinking" data-en="Quick Thinking">Quick Thinking</span>
-              </div>
-            </div>
-          </article>
-          <article class="journey-card">
-            <div class="journey-marker">
-              <div class="journey-icon">
-                <i class="ti ti-trophy" style="font-size: 22px;"></i>
-              </div>
-            </div>
-            <div class="journey-content">
-              <div class="journey-year" data-ar="إنجاز" data-en="Achievement">إنجاز</div>
-              <h3 class="journey-title" data-ar="بطل فورت نايت" data-en="Fortnite Champion">بطل فورت نايت</h3>
-              <p class="journey-desc" data-ar="حققت بطولات ومراتب متقدمة، علمتني المثابرة، التحليل، وأن الخسارة مجرد درس للفوز القادم" data-en="Achieved tournaments and high ranks, taught me perseverance, analysis, and that loss is just a lesson for the next win">
-                حققت بطولات ومراتب متقدمة، علمتني المثابرة، التحليل، وأن الخسارة مجرد درس للفوز القادم
-              </p>
-              <div class="journey-skills">
-                <span class="journey-skill" data-ar="Perseverance" data-en="Perseverance">Perseverance</span>
-                <span class="journey-skill" data-ar="Analysis" data-en="Analysis">Analysis</span>
-                <span class="journey-skill" data-ar="Competitive" data-en="Competitive">Competitive</span>
-              </div>
-            </div>
-          </article>
-          <article class="journey-card">
-            <div class="journey-marker">
-              <div class="journey-icon">
                 <i class="ti ti-app-window" style="font-size: 22px;"></i>
               </div>
               <div class="journey-line"></div>
@@ -1799,11 +1786,11 @@
             <div class="journey-content">
               <div class="journey-year" data-ar="انطلاق المشروع" data-en="Project Launch">انطلاق المشروع</div>
               <h3 class="journey-title" data-ar="تطبيق الجم وفصله" data-en="Al-Jam wa Faslah App">تطبيق الجم وفصله</h3>
-              <p class="journey-desc" data-ar="بعد انضمامي لجماعة تقنية، اكتشفت شغفي بالتقنيع وبنيت تطبيقي الخاص لإدارة الجماعات والفصل الآلي — حالياً يخدم 9 عملاء باشتراك شهري، وهو مشروعي الثالث الناجح بعد فترة من التعلم والتجربة" data-en="After joining a tech collective, discovered passion for Taqni' and built my own app for group management and automated splitting — currently serving 9 monthly subscription clients, my 3rd successful project after a period of learning and experimentation">
-                بعد انضمامي لجماعة تقنية، اكتشفت شغفي بالتقنيع وبنيت تطبيقي الخاص لإدارة الجماعات والفصل الآلي — حالياً يخدم 9 عملاء باشتراك شهري، وهو مشروعي الثالث الناجح بعد فترة من التعلم والتجربة
+              <p class="journey-desc" data-ar="بعد انضمامي لجماعة تقنية، اكتشفت شغفي بالتقنية وبنيت تطبيقي الخاص لإدارة الجماعات والفصل الآلي — حالياً يخدم 9 عملاء باشتراك شهري، وهو مشروعي الثالث الناجح بعد فترة من التعلم والتجربة" data-en="After joining a tech collective, discovered my passion for technology and built my own app for group management and automated splitting — currently serving 9 monthly subscription clients, my 3rd successful project after a period of learning and experimentation">
+                بعد انضمامي لجماعة تقنية، اكتشفت شغفي بالتقنية وبنيت تطبيقي الخاص لإدارة الجماعات والفصل الآلي — حالياً يخدم 9 عملاء باشتراك شهري، وهو مشروعي الثالث الناجح بعد فترة من التعلم والتجربة
               </p>
               <div class="journey-skills">
-                <span class="journey-skill" data-ar="تقنيع" data-en="Taqni">تقنيع</span>
+                <span class="journey-skill" data-ar="تقنية" data-en="Tech">تقنية</span>
                 <span class="journey-skill" data-ar="9 عملاء شهري" data-en="9 Monthly Clients">9 عملاء شهري</span>
                 <span class="journey-skill" data-ar="مشروع ناجح #3" data-en="Success #3">مشروع ناجح #3</span>
                 <span class="journey-skill" data-ar="SaaS" data-en="SaaS">SaaS</span>
@@ -1819,8 +1806,8 @@
             <div class="journey-content">
               <div class="journey-year" data-ar="الحاضر" data-en="Present">الحاضر</div>
               <h3 class="journey-title" data-ar="مطور Full-Stack" data-en="Full-Stack Developer">مطور Full-Stack</h3>
-              <p class="journey-desc" data-ar="جمعت كل الخبرات: انضباط بقطان، إبداع أنامل، عالمية الامديست، استراتيجية فورسيه، منافسة فورت نايت — في كود يحل مشاكل حقيقية" data-en="Combined all experiences: Baqtan's discipline, Anamil's creativity, AMIDEAST's global view, Forsia's strategy, Fortnite's competition — into code that solves real problems">
-                جمعت كل الخبرات: انضباط بقطان، إبداع أنامل، عالمية الامديست، استراتيجية فورسيه، منافسة فورت نايت — في كود يحل مشاكل حقيقية
+              <p class="journey-desc" data-ar="جمعت كل الخبرات: انضباط بقطان، إبداع أنامل، وعالمية الامديست — في كود يحل مشاكل حقيقية" data-en="Combined all experiences: Baqtan's discipline, Anamil's creativity, and AMIDEAST's global view — into code that solves real problems">
+                جمعت كل الخبرات: انضباط بقطان، إبداع أنامل، وعالمية الامديست — في كود يحل مشاكل حقيقية
               </p>
               <div class="journey-skills">
                 <span class="journey-skill" data-ar="Full-Stack" data-en="Full-Stack">Full-Stack</span>
@@ -1881,7 +1868,7 @@
                   جاهز لبدء مشروعك فوراً. أجيب بسرعة وأقدم عرض واضح مع خطة تنفيذ مباشرة
                 </p>
               </div>
-              <a class="btn btn-primary" href="https://wa.me/972568802803?text=مرحباً%20إبراهيم،%20أريد%20التحدث%20معك%20عن%20مشروع" target="_blank">
+              <a class="btn btn-primary" id="waStart" href="https://wa.me/972568802803?text=مرحباً%20إبراهيم،%20أريد%20التحدث%20معك%20عن%20مشروع" target="_blank">
                 <span data-ar="ابدأ محادثة عبر واتساب" data-en="Start WhatsApp Chat">ابدأ محادثة عبر واتساب</span>
                 <i class="ti ti-brand-whatsapp"></i>
               </a>
@@ -1894,6 +1881,27 @@
                 <div style="color: var(--text-tertiary);">ibrheamkhalaf88@gmail.com</div>
               </div>
               <i class="ti ti-arrow-up-right"></i>
+            </a>
+            <a class="contact-link" href="https://www.linkedin.com/in/ibrheam-khalaf-b13949405/" target="_blank" rel="noopener">
+              <div>
+                <div style="font-weight: 600;">LinkedIn</div>
+                <div style="color: var(--text-tertiary);">Ibrheam Khalaf</div>
+              </div>
+              <i class="ti ti-arrow-up-right"></i>
+            </a>
+            <a class="contact-link" id="upworkLink" href="#" target="_blank" rel="noopener" hidden>
+              <div>
+                <div style="font-weight: 600;">Upwork</div>
+                <div style="color: var(--text-tertiary);" data-ar="وظفني على Upwork" data-en="Hire me on Upwork">وظفني على Upwork</div>
+              </div>
+              <i class="ti ti-arrow-up-right"></i>
+            </a>
+            <a class="contact-link" id="cvLink" href="#" target="_blank" rel="noopener" hidden>
+              <div>
+                <div style="font-weight: 600;" data-ar="السيرة الذاتية (CV)" data-en="Resume (CV)">السيرة الذاتية (CV)</div>
+                <div style="color: var(--text-tertiary);" data-ar="تحميل PDF" data-en="Download PDF">تحميل PDF</div>
+              </div>
+              <i class="ti ti-download"></i>
             </a>
             <a class="contact-link" href="https://github.com/ibrheamkhalaf88-collab" target="_blank">
               <div>
@@ -1933,6 +1941,7 @@
       </a>
       <div class="footer-social">
         <a href="https://github.com/ibrheamkhalaf88-collab" target="_blank" aria-label="GitHub"><i class="ti ti-brand-github" style="font-size: 20px;"></i></a>
+        <a href="https://www.linkedin.com/in/ibrheam-khalaf-b13949405/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ti ti-brand-linkedin" style="font-size: 20px;"></i></a>
         <a href="https://instagram.com/ibrheam.shady" target="_blank" aria-label="Instagram"><i class="ti ti-brand-instagram" style="font-size: 20px;"></i></a>
         <a href="https://wa.me/972568802803" target="_blank" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp" style="font-size: 20px;"></i></a>
         <a href="mailto:ibrheamkhalaf88@gmail.com" aria-label="Email"><i class="ti ti-mail" style="font-size: 20px;"></i></a>
@@ -2230,16 +2239,50 @@ const backToTop = document.getElementById('backToTop');
       });
     }
 
+    // Upwork / CV links: paste the URL here and the link shows up on the page
+    const LINKS = {
+      upwork: '',
+      cv: ''
+    };
+    [['upworkLink', LINKS.upwork], ['cvLink', LINKS.cv]].forEach(([id, url]) => {
+      const el = document.getElementById(id);
+      if (el && url) { el.href = url; el.hidden = false; }
+    });
+
+    const waStart = document.getElementById('waStart');
+    const WA_TEXT = {
+      ar: 'مرحباً إبراهيم، أريد التحدث معك عن مشروع',
+      en: "Hi Ibrahim, I'd like to talk to you about a project"
+    };
+
+    function setLang(lang, remember) {
+      currentLang = lang;
+      updateLang(lang === 'en');
+      if (waStart) waStart.href = 'https://wa.me/972568802803?text=' + encodeURIComponent(WA_TEXT[lang]);
+      if (remember) { try { localStorage.setItem('lang', lang); } catch (e) {} }
+    }
+
+    function initialLang() {
+      const fromUrl = new URLSearchParams(location.search).get('lang');
+      if (fromUrl === 'en' || fromUrl === 'ar') return fromUrl;
+      try {
+        const saved = localStorage.getItem('lang');
+        if (saved === 'en' || saved === 'ar') return saved;
+      } catch (e) {}
+      const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ar'];
+      return String(langs[0]).toLowerCase().startsWith('ar') ? 'ar' : 'en';
+    }
+
     let currentLang = 'ar';
+    const startLang = initialLang();
+    if (startLang !== 'ar') setLang(startLang, false);
 
     langToggle.addEventListener('click', () => {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      updateLang(currentLang === 'en');
+      setLang(currentLang === 'ar' ? 'en' : 'ar', true);
     });
 
     mobileLangToggle.addEventListener('click', () => {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      updateLang(currentLang === 'en');
+      setLang(currentLang === 'ar' ? 'en' : 'ar', true);
     });
   </script>
 </body>
