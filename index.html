@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5L55.5 25L77 27L60.5 42L65 64L50 52L35 64L39.5 42L23 27L44.5 25Z' fill='%23dca873'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -42,6 +42,11 @@
       --gutter: clamp(20px, 5vw, 64px);
       --font: "IBM Plex Sans Arabic", system-ui, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --display: "Space Grotesk", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      --surface-2: #1f1d19;
+      --accent-soft: rgba(220, 168, 115, 0.12);
+      --ok: #7fd18b;
+      --radius-xl: 20px;
       --nav-h: 72px;
     }
 
@@ -1114,6 +1119,321 @@
       }
     }
 
+
+    /* ===== Redesign layer (Dec 2026) ===== */
+    .hero-title,
+    .contact-title {
+      font-family: var(--display);
+      letter-spacing: -0.04em;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto auto;
+      width: min(70vw, 900px);
+      aspect-ratio: 1;
+      background: radial-gradient(closest-side, rgba(220, 168, 115, 0.16), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-kicker {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: rgba(24, 23, 20, 0.7);
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .status-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex: none;
+    }
+
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid var(--ok);
+      animation: status-ping 2s ease-out infinite;
+    }
+
+    @keyframes status-ping {
+      0% { transform: scale(0.6); opacity: 0.9; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .hero-pitch {
+      font-size: clamp(22px, 2.6vw, 34px);
+      font-weight: 600;
+      line-height: 1.35;
+      max-width: 24ch;
+      text-wrap: balance;
+    }
+
+    .hero-pitch em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(31, 29, 25, 0.9), rgba(24, 23, 20, 0.75));
+      backdrop-filter: blur(6px);
+      padding: clamp(20px, 2.4vw, 28px);
+      box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-card-inner {
+      padding-top: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1a140d;
+    }
+
+    .btn-primary:hover {
+      background: #e8bb8b;
+    }
+
+    .cta-link {
+      background: var(--accent);
+      color: #1a140d;
+    }
+
+    .cta-link:hover {
+      background: #e8bb8b;
+    }
+
+    .section-kicker {
+      letter-spacing: 0.08em;
+    }
+
+    .section-title {
+      font-weight: 700;
+    }
+
+    /* services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: var(--bg-2);
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(220, 168, 115, 0.45);
+      background: var(--surface-2);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 24px;
+    }
+
+    .service-title {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .service-desc {
+      color: var(--text-secondary);
+      font-size: 15px;
+      flex: 1;
+    }
+
+    .service-stack {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-tertiary);
+      direction: ltr;
+      text-align: start;
+    }
+
+    [dir="rtl"] .service-stack {
+      text-align: end;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      counter-reset: step;
+    }
+
+    .process-step {
+      min-width: 0;
+      padding: 22px 0 0;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .process-step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .process-title {
+      font-weight: 600;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .process-desc {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .subhead {
+      font-size: 14px;
+      color: var(--text-tertiary);
+      font-family: var(--mono);
+      letter-spacing: 0.06em;
+    }
+
+    /* works: card-like previews */
+    .work-preview {
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.9);
+    }
+
+    .work-preview:hover {
+      border-color: rgba(220, 168, 115, 0.45);
+    }
+
+    .work-preview:hover img {
+      transform: scale(1.03);
+    }
+
+    .work-panel {
+      background-color: var(--bg-2);
+      background-image:
+        radial-gradient(circle at 30% 20%, rgba(220, 168, 115, 0.12), transparent 55%),
+        repeating-linear-gradient(135deg, transparent 0 14px, rgba(241, 237, 228, 0.025) 14px 15px);
+    }
+
+    .work-panel i {
+      color: var(--accent);
+    }
+
+    .work-tags {
+      gap: 6px;
+    }
+
+    .work-tag {
+      padding: 2px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .work-link {
+      padding: 0 16px;
+      min-height: 44px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .work-link:hover {
+      border-color: var(--accent);
+    }
+
+    /* about: cards */
+    .bento {
+      gap: 16px;
+    }
+
+    .bento-card {
+      padding: clamp(22px, 2.6vw, 32px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: var(--bg-2);
+    }
+
+    .tag {
+      border-radius: 999px;
+      background: rgba(241, 237, 228, 0.03);
+    }
+
+    .video-card video {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+    }
+
+    /* contact: highlighted card */
+    .contact-card {
+      padding: clamp(24px, 3.4vw, 44px);
+      border: 1px solid rgba(220, 168, 115, 0.35);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(120% 120% at 100% 0%, rgba(220, 168, 115, 0.14), transparent 55%),
+        var(--bg-2);
+    }
+
+    .contact-link {
+      padding: 16px 4px;
+    }
+
+    @media (max-width: 1100px) {
+      .services-grid,
+      .process {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .services-grid,
+      .process {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot::after {
+        animation: none;
+      }
+      .service-card:hover {
+        transform: none;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * {
         transition: none !important;
@@ -1137,6 +1457,7 @@
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#home" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
         <a href="#works" data-ar="الأعمال" data-en="Works">الأعمال</a>
         <a href="#videos" data-ar="الفيديوهات" data-en="Videos">الفيديوهات</a>
         <a href="#about" data-ar="نبذة عني" data-en="About">نبذة عني</a>
@@ -1145,8 +1466,8 @@
       </nav>
       <div class="nav-actions">
         <button class="lang-btn" id="langToggle"><span>EN</span></button>
-        <a class="cta-link" href="https://wa.me/972568802803" target="_blank">
-          <span data-ar="لنعمل معاً" data-en="Let's Work">لنعمل معاً</span>
+        <a class="cta-link" href="#contact">
+          <span data-ar="اطلب مشروعك" data-en="Hire Me">اطلب مشروعك</span>
           <i class="ti ti-arrow-up-right"></i>
         </a>
         <button class="hamburger" id="hamburger" aria-label="Toggle menu">
@@ -1161,6 +1482,7 @@
 
   <div class="mobile-menu" id="mobileMenu">
     <a href="#home" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
     <a href="#works" data-ar="الأعمال" data-en="Works">الأعمال</a>
     <a href="#videos" data-ar="الفيديوهات" data-en="Videos">الفيديوهات</a>
     <a href="#about" data-ar="نبذة عني" data-en="About">نبذة عني</a>
@@ -1176,9 +1498,8 @@
       <div class="hero-inner">
         <div class="hero-content">
           <div class="hero-kicker">
-            <span class="kicker-line"></span>
-            <span data-ar="AVAILABLE FOR FREELANCE" data-en="AVAILABLE FOR FREELANCE">AVAILABLE FOR FREELANCE</span>
-            <span class="kicker-line"></span>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-ar="متاح لمشاريع جديدة" data-en="AVAILABLE FOR NEW PROJECTS">متاح لمشاريع جديدة</span>
           </div>
           <div class="hero-title">
             <div data-ar="IBRAHIM" data-en="IBRAHIM">IBRAHIM</div>
@@ -1191,6 +1512,7 @@
             <span>•</span>
             <span data-ar="Security-Oriented" data-en="Security-Oriented">Security-Oriented</span>
           </div>
+          <p class="hero-pitch" data-html-ar="أبني لك &lt;em&gt;تطبيقات ويب وأنظمة أتمتة&lt;/em&gt; آمنة وجاهزة للإطلاق" data-html-en="I build &lt;em&gt;web apps and automations&lt;/em&gt; that are secure and ready to launch">أبني لك <em>تطبيقات ويب وأنظمة أتمتة</em> آمنة وجاهزة للإطلاق</p>
           <p class="hero-lead" data-ar="طالب هندسة من غزة، أُبني حلول برمجية ذكية وآمنة، من بوتات تيليجرام وأتمتة، إلى أنظمة متكاملة وقوية مع تركيز على الجودة والتفاصيل" data-en="Engineering student from Gaza, building smart and secure software solutions — from Telegram bots and automation to full-scale systems with a focus on quality and details">
             طالب هندسة من غزة، أُبني حلول برمجية ذكية وآمنة، من بوتات تيليجرام وأتمتة، إلى أنظمة متكاملة وقوية مع تركيز على الجودة والتفاصيل
           </p>
@@ -1198,6 +1520,10 @@
             <div class="meta-pill">
               <i class="ti ti-map-pin"></i>
               <span data-ar="غزة، فلسطين" data-en="Gaza, Palestine">غزة، فلسطين</span>
+            </div>
+            <div class="meta-pill">
+              <i class="ti ti-world"></i>
+              <span data-ar="أشتغل عن بُعد • UTC+2" data-en="Works remotely • UTC+2">أشتغل عن بُعد • UTC+2</span>
             </div>
             <div class="meta-pill">
               <i class="ti ti-code"></i>
@@ -1209,13 +1535,13 @@
             </div>
           </div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#works">
-              <span data-ar="شوف أعمالي" data-en="View Works">شوف أعمالي</span>
-              <i class="ti ti-arrow-down-right"></i>
-            </a>
-            <a class="btn btn-ghost" href="#contact">
-              <span data-ar="تواصل معي" data-en="Contact Me">تواصل معي</span>
+            <a class="btn btn-primary" href="#contact">
+              <span data-ar="ابدأ مشروعك" data-en="Start a Project">ابدأ مشروعك</span>
               <i class="ti ti-send"></i>
+            </a>
+            <a class="btn btn-ghost" href="#works">
+              <span data-ar="شوف أعمالي" data-en="View My Work">شوف أعمالي</span>
+              <i class="ti ti-arrow-down-right"></i>
             </a>
           </div>
         </div>
@@ -1255,6 +1581,68 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track"><span>JavaScript</span><span>Python</span><span>FastAPI</span><span>Supabase</span><span>Firebase</span><span>Capacitor</span><span>PWA</span><span>Telegram Bots</span><span>Automation</span><span>GitHub Actions</span><span>JavaScript</span><span>Python</span><span>FastAPI</span><span>Supabase</span><span>Firebase</span><span>Capacitor</span><span>PWA</span><span>Telegram Bots</span><span>Automation</span><span>GitHub Actions</span></div>
     </div>
+
+    <section class="section" id="services">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-kicker">
+            <span data-ar="SERVICES" data-en="SERVICES">SERVICES</span>
+          </div>
+          <div class="section-title">
+            <span data-ar="شو بقدر" data-en="WHAT I CAN">شو بقدر</span>
+            <span class="gradient" data-ar="أعملك" data-en="BUILD FOR YOU">أعملك</span>
+          </div>
+          <p class="section-lead" data-ar="من الفكرة للإطلاق: بشتغل على المشروع كامل، واجهة وخادم وقاعدة بيانات ونشر، مع اهتمام بالأمان من أول يوم" data-en="From idea to launch: I handle the whole project, front end, back end, database and deployment, with security in mind from day one">
+            من الفكرة للإطلاق: بشتغل على المشروع كامل، واجهة وخادم وقاعدة بيانات ونشر، مع اهتمام بالأمان من أول يوم
+          </p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-icon"><i class="ti ti-layout-dashboard"></i></span>
+            <h3 class="service-title" data-ar="تطبيقات ويب ولوحات تحكم" data-en="Web Apps &amp; Dashboards">تطبيقات ويب ولوحات تحكم</h3>
+            <p class="service-desc" data-ar="أنظمة إدارة، لوحات أدمن، تسجيل دخول وصلاحيات، وقواعد بيانات جاهزة للاستخدام الحقيقي" data-en="Management systems, admin panels, login and roles, and databases ready for real use">أنظمة إدارة، لوحات أدمن، تسجيل دخول وصلاحيات، وقواعد بيانات جاهزة للاستخدام الحقيقي</p>
+            <span class="service-stack">JavaScript · React · Supabase · SQL</span>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><i class="ti ti-robot"></i></span>
+            <h3 class="service-title" data-ar="أتمتة وبوتات تيليجرام" data-en="Automation &amp; Telegram Bots">أتمتة وبوتات تيليجرام</h3>
+            <p class="service-desc" data-ar="بوتات وسكربتات بتوفر عليك شغل يدوي متكرر، وربط بين الأنظمة والخدمات اللي بتستخدمها" data-en="Bots and scripts that take repetitive manual work off your plate, and connect the tools you already use">بوتات وسكربتات بتوفر عليك شغل يدوي متكرر، وربط بين الأنظمة والخدمات اللي بتستخدمها</p>
+            <span class="service-stack">Python · FastAPI · REST APIs · GitHub Actions</span>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><i class="ti ti-device-mobile"></i></span>
+            <h3 class="service-title" data-ar="تطبيقات موبايل (PWA وأندرويد)" data-en="Mobile Apps (PWA &amp; Android)">تطبيقات موبايل (PWA وأندرويد)</h3>
+            <p class="service-desc" data-ar="بحوّل موقعك لتطبيق بينزل على الجوال ويشتغل بدون نت، مع نسخة أندرويد جاهزة" data-en="I turn your web app into an installable app that works offline, with a ready Android build">بحوّل موقعك لتطبيق بينزل على الجوال ويشتغل بدون نت، مع نسخة أندرويد جاهزة</p>
+            <span class="service-stack">PWA · Capacitor · Android</span>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><i class="ti ti-shield-lock"></i></span>
+            <h3 class="service-title" data-ar="فحص أمان مواقع الويب" data-en="Web Security Review">فحص أمان مواقع الويب</h3>
+            <p class="service-desc" data-ar="فحص موقعك بإذن مكتوب منك، وتقرير واضح بالثغرات وطريقة إصلاحها" data-en="A check of your website, with your written permission, and a clear report of issues and how to fix them">فحص موقعك بإذن مكتوب منك، وتقرير واضح بالثغرات وطريقة إصلاحها</p>
+            <span class="service-stack">Burp Suite · Kali Linux · OWASP</span>
+          </article>
+        </div>
+        <div class="subhead" data-ar="HOW I WORK • طريقة الشغل" data-en="HOW I WORK">HOW I WORK • طريقة الشغل</div>
+        <div class="process">
+          <div class="process-step">
+            <h3 class="process-title" data-ar="نحكي عن فكرتك" data-en="We talk about your idea">نحكي عن فكرتك</h3>
+            <p class="process-desc" data-ar="بفهم شو بدك بالضبط ومين رح يستخدم المشروع" data-en="I learn exactly what you need and who will use it">بفهم شو بدك بالضبط ومين رح يستخدم المشروع</p>
+          </div>
+          <div class="process-step">
+            <h3 class="process-title" data-ar="خطة وسعر واضحين" data-en="A clear plan and price">خطة وسعر واضحين</h3>
+            <p class="process-desc" data-ar="ببعتلك المراحل والمدة والتكلفة قبل ما نبدأ" data-en="You get the stages, timeline and cost before we start">ببعتلك المراحل والمدة والتكلفة قبل ما نبدأ</p>
+          </div>
+          <div class="process-step">
+            <h3 class="process-title" data-ar="بناء مع تحديثات" data-en="Build with regular updates">بناء مع تحديثات</h3>
+            <p class="process-desc" data-ar="بتشوف التقدم أول بأول على رابط تجريبي" data-en="You follow progress on a live preview link">بتشوف التقدم أول بأول على رابط تجريبي</p>
+          </div>
+          <div class="process-step">
+            <h3 class="process-title" data-ar="إطلاق وتسليم" data-en="Launch and handover">إطلاق وتسليم</h3>
+            <p class="process-desc" data-ar="بنشر المشروع وبسلمك الكود وطريقة الاستخدام" data-en="I deploy the project and hand over the code and how to use it">بنشر المشروع وبسلمك الكود وطريقة الاستخدام</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="works">
       <div class="section-inner">
@@ -2060,7 +2448,7 @@
       });
       gsap.timeline()
         .from('.hero-title .char', { yPercent: 110, duration: 1.1, stagger: 0.035, ease: 'expo.out' })
-        .from('.hero-kicker, .hero-subtitle, .hero-lead, .hero-meta, .hero-actions', { opacity: 0, y: 18, duration: 0.7, stagger: 0.09, ease: 'power3.out' }, 0.35)
+        .from('.hero-kicker, .hero-subtitle, .hero-pitch, .hero-lead, .hero-meta, .hero-actions', { opacity: 0, y: 18, duration: 0.7, stagger: 0.09, ease: 'power3.out' }, 0.35)
         .from('.hero-visual, .scroll-cue', { opacity: 0, duration: 0.9, ease: 'power2.out' }, 0.6);
       drawVectorNumbers(0.7);
 
@@ -2131,7 +2519,7 @@
         }
       });
 
-      const batched = '.bento-card, .video-card, .journey-card, .contact-card, .contact-link';
+      const batched = '.service-card, .process-step, .bento-card, .video-card, .journey-card, .contact-card, .contact-link';
       gsap.set(batched, { opacity: 0, y: 24 });
       ScrollTrigger.batch(batched, {
         start: 'top 94%',
@@ -2236,6 +2624,9 @@ const backToTop = document.getElementById('backToTop');
 
       document.querySelectorAll('[data-ar][data-en]').forEach(el => {
         el.textContent = isEn ? el.dataset.en : el.dataset.ar;
+      });
+      document.querySelectorAll('[data-html-ar][data-html-en]').forEach(el => {
+        el.innerHTML = isEn ? el.dataset.htmlEn : el.dataset.htmlAr;
       });
     }
 
