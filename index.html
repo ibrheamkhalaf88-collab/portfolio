@@ -4,23 +4,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>إبراهيم خلف | مطوّر مواقع وأنظمة وأتمتة — Ibrahim Khalaf, Full-Stack Developer</title>
-  <meta name="description" content="Ibrahim Khalaf, full-stack developer from Gaza, Palestine. Web apps, admin dashboards, Telegram bots, automation, PWA and Android apps, and web security reviews. Works remotely.">
+  <title>إبراهيم خلف | مطوّر مواقع وأنظمة وأتمتة — Ibrheam Khalaf, Full-Stack Developer</title>
+  <meta name="description" content="Ibrheam Khalaf, full-stack developer from Gaza, Palestine. Web apps, admin dashboards, Telegram bots, automation, PWA and Android apps, and web security reviews. Works remotely.">
   <link rel="canonical" href="https://ibrheamkhalaf88-collab.github.io/portfolio/">
-  <meta property="og:title" content="Ibrahim Khalaf | Portfolio">
-  <meta property="og:description" content="Websites, systems and automation that actually work, handed over on a real link.">
+  <meta property="og:title" content="Ibrheam Khalaf | Portfolio">
+  <meta property="og:description" content="Websites, mobile apps, dashboards and Telegram bots that help you run your business.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ibrheamkhalaf88-collab.github.io/portfolio/">
   <meta property="og:image" content="https://ibrheamkhalaf88-collab.github.io/portfolio/images/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ibrahim Khalaf | Portfolio">
-  <meta name="twitter:description" content="Websites, systems and automation that actually work, handed over on a real link.">
+  <meta name="twitter:title" content="Ibrheam Khalaf | Portfolio">
+  <meta name="twitter:description" content="Websites, mobile apps, dashboards and Telegram bots that help you run your business.">
   <meta name="twitter:image" content="https://ibrheamkhalaf88-collab.github.io/portfolio/images/og.jpg">
   <meta name="theme-color" content="#0F1512">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1512'/%3E%3Cpath d='M18 22l10 10-10 10' stroke='%237DB58E' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 42h14' stroke='%23EDE6D6' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    // welcome scene: once per session, only from the top of the page and never with reduced motion
+    (function () {
+      var seen = false;
+      try { seen = sessionStorage.getItem('welcomed') === '1'; } catch (e) {}
+      if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.documentElement.classList.add('intro');
+      setTimeout(function () { document.documentElement.classList.remove('intro'); }, 6000); // safety net
+    })();
+  </script>
 
   <style>
     /*
@@ -29,7 +40,7 @@
                 sage #A3B2A8 (secondary text) · moss #7F8F85 (quiet text)
                 olive #7DB58E (links, live state) · clay #E2774A (the one action: WhatsApp)
       Type:     Alexandria for headings, IBM Plex Sans Arabic for text, IBM Plex Mono for code and stacks
-      Boldness: spent once, on the hero's terminal of shipped projects. Everything else stays quiet.
+      Boldness: one particle system (canvas #fx) that assembles, detonates and follows the page down.
     */
     :root {
       --ink: #0F1512;
@@ -329,103 +340,6 @@
       margin-top: 32px;
     }
 
-    /* the terminal: the one bold moment */
-    .terminal {
-      direction: ltr;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-      background: var(--panel);
-      box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.9);
-      overflow: hidden;
-    }
-
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--moss);
-    }
-
-    .terminal-bar .live {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--olive);
-    }
-
-    .terminal-bar .live::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .terminal-body {
-      list-style: none;
-      padding: 18px 18px 20px;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .terminal-body li + li {
-      margin-top: 10px;
-    }
-
-    .cmd {
-      color: var(--sand);
-      white-space: pre;
-    }
-
-    .cmd .prompt {
-      color: var(--moss);
-    }
-
-    .out {
-      display: block;
-      color: var(--sage);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .out a {
-      color: var(--olive);
-      text-decoration: none;
-    }
-
-    .out a:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .out .ok {
-      color: var(--olive);
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 0.6em;
-      height: 1.1em;
-      vertical-align: -0.2em;
-      background: var(--olive);
-      animation: blink 1.1s steps(1) infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    .terminal.is-typing .pending {
-      visibility: hidden;
-    }
-
     /* ---------- sections ---------- */
     .section {
       padding-block: clamp(64px, 9vw, 120px);
@@ -596,6 +510,7 @@
 
     .shot img {
       width: 100%;
+      height: auto; /* the height attribute would override aspect-ratio */
       aspect-ratio: 16 / 10;
       object-fit: cover;
       object-position: top;
@@ -1022,8 +937,525 @@
         width: 100%;
       }
 
-      .terminal-body {
+    }
+
+    /* ---------- controlled detonation ---------- */
+    body {
+      background: transparent; /* html paints the ink, the particle canvas sits between */
+    }
+
+    #gl,
+    #fx {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero {
+      display: grid;
+      align-items: center;
+      min-height: calc(100svh - var(--nav-h));
+      padding-block: 32px 48px;
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+      gap: clamp(16px, 2vw, 32px);
+    }
+
+    .hero h1 {
+      font-size: clamp(56px, 8.8vw, 132px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      max-width: 7ch;
+      direction: ltr;
+    }
+
+    body.en .hero h1 {
+      line-height: 1;
+      letter-spacing: -0.04em;
+      max-width: 7ch;
+    }
+
+    [dir="rtl"] .hero h1 {
+      margin-left: auto; /* the name is Latin, so the box itself is LTR */
+      text-align: right;
+    }
+
+    .certs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px 24px;
+      list-style: none;
+    }
+
+    .cert a {
+      display: block;
+      text-decoration: none;
+    }
+
+    .cert img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      transition: border-color 0.2s ease, transform 0.4s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+
+    .cert a:hover img {
+      border-color: var(--clay);
+      transform: translateY(-6px);
+    }
+
+    .cert h3 {
+      margin-top: 14px;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .cert p,
+    .certs-more {
+      color: var(--sage);
+      font-size: 15px;
+    }
+
+    .certs-more {
+      margin-top: 32px;
+      font-size: 16px;
+    }
+
+    .volunteer {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+      margin-bottom: 56px;
+      padding: clamp(20px, 3vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .volunteer-doc img {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+      transform: rotate(-2deg);
+      transition: transform 0.4s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+
+    .volunteer-doc:hover img {
+      transform: none;
+    }
+
+    .volunteer h3 {
+      margin-top: 8px;
+      font-size: clamp(24px, 2.6vw, 34px);
+    }
+
+    .volunteer h3 + p {
+      margin-top: 14px;
+      max-width: 56ch;
+      color: var(--sage);
+    }
+
+    .volunteer-date {
+      display: block;
+      margin-top: 14px;
+      color: var(--clay-hover);
+      font-size: 15px;
+    }
+
+    .stage {
+      position: relative;
+      height: min(68svh, 620px);
+    }
+
+    .stage-caption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      text-align: center;
+      direction: ltr;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--sage);
+    }
+
+    .stage-caption b {
+      font-weight: 500;
+      color: var(--olive);
+    }
+
+    .fx-toggle {
+      position: fixed;
+      inset-inline-end: 16px;
+      bottom: 16px;
+      z-index: 800;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--sand);
+      cursor: pointer;
+    }
+
+    .fx-toggle[hidden] {
+      display: none;
+    }
+
+    .fx-toggle svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .fx-toggle .play,
+    .fx-toggle[aria-pressed="true"] .pause {
+      display: none;
+    }
+
+    .fx-toggle[aria-pressed="true"] .play {
+      display: block;
+    }
+
+    .section {
+      border-top: 0;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 5vw, 68px);
+      line-height: 1.15;
+    }
+
+    .service {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--olive);
+      border-radius: 0 0 var(--radius) var(--radius);
+      background: var(--panel);
+    }
+
+    .services {
+      gap: 24px;
+    }
+
+    /* energy line through the four steps */
+    .process {
+      position: relative;
+      padding-top: 34px;
+    }
+
+    .process::before,
+    .process::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      inset-inline: 0;
+      height: 2px;
+      background: var(--line-strong);
+    }
+
+    .process::after {
+      background: var(--clay);
+      transform: scaleX(var(--charge, 1));
+      transform-origin: left;
+    }
+
+    [dir="rtl"] .process::after {
+      transform-origin: right;
+    }
+
+    .process li {
+      border: 1px solid transparent;
+      transition: border-color 0.3s ease, transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    .process li::before {
+      transition: color 0.3s ease;
+    }
+
+    .process li.lit {
+      border-color: rgba(226, 119, 74, 0.55);
+    }
+
+    .process li.lit::before {
+      color: var(--clay-hover);
+    }
+
+    .contact-box h2 {
+      font-size: clamp(36px, 5.4vw, 72px);
+      line-height: 1.15;
+    }
+
+    .contact-box .btn {
+      margin-top: 60px; /* room for the particle halo */
+    }
+
+    /* welcome scene: the page waits behind the greeting, then appears with the blast */
+    .intro {
+      overflow: hidden;
+      scrollbar-gutter: stable;
+    }
+
+    .site-header,
+    main,
+    .site-footer {
+      transition: opacity 0.5s ease 0.1s;
+    }
+
+    .intro .site-header,
+    .intro main,
+    .intro .site-footer,
+    .intro .fx-toggle {
+      opacity: 0;
+    }
+
+    .intro-hint {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 40px;
+      text-align: center;
+      font-size: 15px;
+      color: var(--sage);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .intro .intro-hint {
+      opacity: 1;
+    }
+
+    /* Hidden start states exist only once the script is running (html.fx) */
+    .fx .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.9em) rotate(var(--tilt, 0deg));
+    }
+
+    .fx .in .word,
+    .fx .word.in {
+      opacity: 1;
+      transform: none;
+      transition: transform 0.8s cubic-bezier(0.16, 1.2, 0.3, 1), opacity 0.35s ease;
+      transition-delay: calc(var(--i) * 55ms);
+    }
+
+    .fx .drop {
+      opacity: 0;
+      transform: translateY(var(--from, 90px)) rotate(var(--tilt, 0deg));
+    }
+
+    .fx .drop.in {
+      opacity: 1;
+      transform: none;
+      transition: transform 0.75s cubic-bezier(0.2, 1.35, 0.35, 1), opacity 0.3s ease;
+      transition-delay: calc(var(--i, 0) * 90ms);
+    }
+
+    .fx .process li.lit {
+      transform: translateY(-8px);
+    }
+
+    .fx .project .shot {
+      transform: perspective(1200px) translateY(var(--sy, 0)) rotateX(var(--rx, 0deg)) scale(var(--sc, 1));
+      will-change: transform;
+    }
+
+    .fx .project > div {
+      transform: translateY(var(--ty, 0));
+    }
+
+    .fx .shot.waiting img {
+      opacity: 0;
+    }
+
+    .shot {
+      position: relative;
+    }
+
+    .shot-float {
+      position: absolute;
+      inset-inline-start: 5%;
+      bottom: 7%;
+      width: 46% !important;
+      aspect-ratio: auto !important;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      animation: hover-float 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes hover-float {
+      to { transform: translateY(-10px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shot-float {
+        animation: none;
+      }
+    }
+
+    @media (min-width: 1021px) {
+      .featured .project:nth-child(even) {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      }
+    }
+
+    .own {
+      color: var(--moss);
+      font-size: 15px;
+    }
+
+    .compact {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px 24px;
+      margin-top: clamp(72px, 9vw, 120px);
+    }
+
+    .compact .project {
+      display: block;
+    }
+
+    .compact .project > div {
+      margin-top: 18px;
+    }
+
+    .compact .project h3 {
+      font-size: 22px;
+    }
+
+    .compact .project p {
+      font-size: 16px;
+    }
+
+    .fx .compact .project > div {
+      transform: none;
+    }
+
+    .shot.assembling {
+      overflow: visible;
+      z-index: 2;
+    }
+
+    .shards {
+      position: absolute;
+      inset-inline: 0;
+      display: grid;
+      direction: ltr;
+      perspective: 900px;
+      pointer-events: none;
+    }
+
+    .shards i {
+      opacity: 0;
+      transition: transform 1.05s cubic-bezier(0.16, 1.05, 0.3, 1), opacity 0.3s ease;
+    }
+
+    .shards.go i {
+      opacity: 1;
+      transform: none !important;
+    }
+
+    .videos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (max-width: 860px) {
+      .compact {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 1020px) {
+      .nav-cta {
+        display: none;
+      }
+
+      .certs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .videos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .stage {
+        order: -1;
+        height: 27svh;
+        min-height: 180px;
+      }
+
+      .stage-caption {
         font-size: 13px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .volunteer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .certs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .videos {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-block: 8px 40px;
+      }
+
+      .hero h1 {
+        margin-top: 10px;
+        font-size: 62px;
+      }
+
+      .hero-lead {
+        margin-top: 14px;
+      }
+
+      .hero-actions {
+        margin-top: 22px;
+      }
+
+      .process {
+        padding-top: 0;
+        padding-inline-start: 22px;
+      }
+
+      .process::before,
+      .process::after {
+        top: 0;
+        bottom: 0;
+        inset-inline: 0 auto;
+        width: 2px;
+        height: auto;
+      }
+
+      .process::after,
+      [dir="rtl"] .process::after {
+        transform: scaleY(var(--charge, 1));
+        transform-origin: top;
       }
     }
 
@@ -1032,9 +1464,6 @@
         scroll-behavior: auto;
       }
 
-      .cursor {
-        animation: none;
-      }
 
       *,
       *::before,
@@ -1046,16 +1475,19 @@
 </head>
 
 <body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#top" data-ar="إبراهيم خلف" data-en="Ibrahim Khalaf">إبراهيم خلف</a>
+      <a class="brand" href="#top" data-ar="إبراهيم خلف" data-en="Ibrheam Khalaf">إبراهيم خلف</a>
       <nav aria-label="القائمة" data-aria-ar="القائمة" data-aria-en="Main menu">
         <ul class="nav-links" id="navLinks">
           <li><a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
           <li><a href="#work" data-ar="الأعمال" data-en="Work">الأعمال</a></li>
           <li><a href="#video" data-ar="الفيديو" data-en="Video">الفيديو</a></li>
+          <li><a href="#certs" data-ar="الشهادات" data-en="Certificates">الشهادات</a></li>
           <li><a href="#about" data-ar="عني" data-en="About">عني</a></li>
           <li><a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a></li>
         </ul>
@@ -1080,37 +1512,19 @@
             <span class="sep" aria-hidden="true">·</span>
             <span data-ar="أعمل عن بُعد (UTC+2)" data-en="Remote (UTC+2)">أعمل عن بُعد (UTC+2)</span>
           </p>
-          <h1 data-ar="أبني لمشروعك موقعاً أو نظاماً يعمل فعلاً، وأسلّمه لك على رابط حقيقي." data-en="I build websites and systems that actually work, and hand them over on a real link.">أبني لمشروعك موقعاً أو نظاماً يعمل فعلاً، وأسلّمه لك على رابط حقيقي.</h1>
-          <p class="hero-lead" data-ar="أنا إبراهيم خلف، مطوّر Full-Stack وطالب هندسة أنظمة حاسوب. أبني تطبيقات ويب ولوحات تحكم، وبوتات تيليجرام وأتمتة، وتطبيقات موبايل، مع اهتمام بالأمان من أول يوم." data-en="I'm Ibrahim Khalaf, a full-stack developer and computer systems engineering student. I build web apps and admin dashboards, Telegram bots and automation, and mobile apps, with security in mind from day one.">أنا إبراهيم خلف، مطوّر Full-Stack وطالب هندسة أنظمة حاسوب. أبني تطبيقات ويب ولوحات تحكم، وبوتات تيليجرام وأتمتة، وتطبيقات موبايل، مع اهتمام بالأمان من أول يوم.</p>
+          <h1 data-ar="Ibrheam Khalaf" data-en="Ibrheam Khalaf">Ibrheam Khalaf</h1>
+          <p class="hero-lead" data-ar="مطوّر Full-Stack من غزة. أبني تطبيقات ويب وموبايل، ولوحات تحكم، وبوتات تيليجرام تساعدك على تنظيم بياناتك ومتابعة شغلك وأتمتة المهام المتكررة." data-en="Full-stack developer from Gaza. I build web and mobile apps, dashboards and Telegram bots that help you manage data, track work and automate repetitive tasks.">مطوّر Full-Stack من غزة. أبني تطبيقات ويب وموبايل، ولوحات تحكم، وبوتات تيليجرام تساعدك على تنظيم بياناتك ومتابعة شغلك وأتمتة المهام المتكررة.</p>
           <div class="hero-actions">
             <a class="btn btn-clay wa-link" href="https://wa.me/972568802803" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-              <span data-ar="ابدأ محادثة على واتساب" data-en="Start a WhatsApp chat">ابدأ محادثة على واتساب</span>
+              <span data-ar="احكِ لي عن مشروعك على واتساب" data-en="Discuss your project on WhatsApp">احكِ لي عن مشروعك على واتساب</span>
             </a>
-            <a class="btn btn-line" href="#work" data-ar="شوف الأعمال" data-en="See my work">شوف الأعمال</a>
+            <a class="btn btn-line" href="#work" data-ar="استعرض مشاريعي" data-en="Explore my projects">استعرض مشاريعي</a>
           </div>
         </div>
 
-        <div class="terminal" id="terminal">
-          <div class="terminal-bar">
-            <span>~/projects</span>
-            <span class="live" data-ar="مشاريع منشورة" data-en="shipped projects">مشاريع منشورة</span>
-          </div>
-          <ol class="terminal-body" aria-label="Shipped projects">
-            <li><span class="cmd"><span class="prompt">$ </span><span class="type">ship gymos</span></span>
-              <span class="out pending"><span class="ok">✓ live</span> <a href="https://ibrheamkhalaf88-collab.github.io/GymOS/" target="_blank" rel="noopener">ibrheamkhalaf88-collab.github.io/GymOS</a></span></li>
-            <li><span class="cmd"><span class="prompt">$ </span><span class="type">ship beauty-zone</span></span>
-              <span class="out pending"><span class="ok">✓ live</span> <a href="https://beauty-zone-sepia.vercel.app" target="_blank" rel="noopener">beauty-zone-sepia.vercel.app</a></span></li>
-            <li><span class="cmd"><span class="prompt">$ </span><span class="type">ship jamra</span></span>
-              <span class="out pending"><span class="ok">✓ live</span> <a href="https://jamra.ibrheamshady.workers.dev" target="_blank" rel="noopener">jamra.ibrheamshady.workers.dev</a></span></li>
-            <li><span class="cmd"><span class="prompt">$ </span><span class="type">ship splitease</span></span>
-              <span class="out pending"><span class="ok">✓ live</span> <a href="https://ibrheamkhalaf88-collab.github.io/SplitEase/" target="_blank" rel="noopener">ibrheamkhalaf88-collab.github.io/SplitEase</a></span></li>
-            <li><span class="cmd"><span class="prompt">$ </span><span class="type">ship focus-study</span></span>
-              <span class="out pending"><span class="ok">✓ live</span> <a href="https://ibrheamkhalaf88-collab.github.io/FocusStudy/" target="_blank" rel="noopener">ibrheamkhalaf88-collab.github.io/FocusStudy</a></span></li>
-            <li><span class="cmd"><span class="prompt">$ </span><span class="type">ship fazaa</span></span>
-              <span class="out pending"><span class="ok">✓ live</span> <a href="https://fazaa.ibrheam-app.workers.dev/" target="_blank" rel="noopener">fazaa.ibrheam-app.workers.dev</a></span></li>
-            <li aria-hidden="true"><span class="cmd"><span class="prompt">$ </span></span><span class="cursor"></span></li>
-          </ol>
+        <div class="stage" id="stage" aria-hidden="true">
+          <p class="stage-caption" id="stageCaption"></p>
         </div>
       </div>
     </section>
@@ -1119,7 +1533,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="services-title" data-ar="ماذا أبني لك" data-en="What I build for you">ماذا أبني لك</h2>
-          <p data-ar="أشتغل على المشروع كاملاً: الواجهة والخادم وقاعدة البيانات والنشر، وأسلّمك رابطاً تقدر تجرّبه وكوداً تملكه." data-en="I handle the whole project: front end, back end, database and deployment. You get a link you can try and code you own.">أشتغل على المشروع كاملاً: الواجهة والخادم وقاعدة البيانات والنشر، وأسلّمك رابطاً تقدر تجرّبه وكوداً تملكه.</p>
+          <p data-ar="أتولى مشروعك كاملاً: الواجهة والخادم وقاعدة البيانات والنشر، وأسلّمك نسخة جاهزة للتجربة والكود المصدري كاملاً." data-en="I handle the whole project, from interface and back end to database and deployment. You get a working version to test and source code that is yours to keep.">أتولى مشروعك كاملاً: الواجهة والخادم وقاعدة البيانات والنشر، وأسلّمك نسخة جاهزة للتجربة والكود المصدري كاملاً.</p>
         </div>
 
         <div class="services">
@@ -1182,10 +1596,43 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="work-title" data-ar="أعمال مختارة" data-en="Selected work">أعمال مختارة</h2>
-          <p data-ar="أغلب هذه المشاريع منشورة، وتقدر تفتحها وتجرّبها الآن." data-en="Most of these projects are published, so you can open and try them now.">أغلب هذه المشاريع منشورة، وتقدر تفتحها وتجرّبها الآن.</p>
+          <p data-ar="استعرض المشاريع، وجرّب النسخ المتاحة مباشرة، واطّلع على الكود المنشور." data-en="Explore the projects, try the live demos and browse the published source code.">استعرض المشاريع، وجرّب النسخ المتاحة مباشرة، واطّلع على الكود المنشور.</p>
         </div>
 
         <div class="featured">
+          <article class="project" id="project-fazaa">
+            <a class="shot" href="https://fazaa.ibrheam-app.workers.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <span class="shot-bar">fazaa.ibrheam-app.workers.dev</span>
+              <img src="images/fazaa.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+            </a>
+            <div>
+              <p class="project-kind" data-ar="تطبيق توعية ودعم · مع SPARK وفريق جمرة" data-en="Support and awareness app · with SPARK and the JAMRA team">تطبيق توعية ودعم · مع SPARK وفريق جمرة</p>
+              <h3 data-ar="فَزعة" data-en="Fazaa">فَزعة</h3>
+              <p data-ar="تطبيق حقوق قانونية للنساء بفلسطين: إجابات من نص القانون مع رقم المادة، خطة أمان خطوة بخطوة ضد الابتزاز الإلكتروني، وزر خروج سريع." data-en="A legal-rights app for women in Palestine: answers from the text of the law with the article number, a step-by-step safety plan against online blackmail, and a quick-exit button.">تطبيق حقوق قانونية للنساء بفلسطين: إجابات من نص القانون مع رقم المادة، خطة أمان خطوة بخطوة ضد الابتزاز الإلكتروني، وزر خروج سريع.</p>
+              <span class="stack">JavaScript · PWA · Cloudflare Workers</span>
+              <div class="links">
+                <a class="btn btn-line btn-sm" href="https://fazaa.ibrheam-app.workers.dev/" target="_blank" rel="noopener" data-ar="افتح التطبيق" data-en="Open the app">افتح التطبيق</a>
+                <a class="text-link" href="https://github.com/ibrheamkhalaf88-collab/fazaa-app" target="_blank" rel="noopener" data-ar="الكود على GitHub" data-en="Code on GitHub">الكود على GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="project-zain">
+            <a class="shot" href="https://zainpharmacy.ps/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <span class="shot-bar">zainpharmacy.ps</span>
+              <img src="images/zain.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+            </a>
+            <div>
+              <p class="project-kind" data-ar="مشروع لعميل · موقع ونظام إدارة" data-en="Client project · Website and admin system">مشروع لعميل · موقع ونظام إدارة</p>
+              <h3 data-ar="صيدلية زين" data-en="Zain Pharmacy">صيدلية زين</h3>
+              <p data-ar="موقع ونظام إدارة لصيدلية بأربعة فروع في غزة ودير البلح: كتالوج منتجات، سلة وطلب عبر واتساب، لوحة تحكم للإدارة والفروع، ونظام جرد." data-en="A website and management system for a pharmacy with four branches in Gaza and Deir al-Balah: product catalog, cart and WhatsApp ordering, an admin dashboard for staff and branches, and stocktaking.">موقع ونظام إدارة لصيدلية بأربعة فروع في غزة ودير البلح: كتالوج منتجات، سلة وطلب عبر واتساب، لوحة تحكم للإدارة والفروع، ونظام جرد.</p>
+              <span class="stack">JavaScript · Cloudflare Pages · GitHub Actions · RTL</span>
+              <div class="links">
+                <a class="btn btn-line btn-sm" href="https://zainpharmacy.ps/" target="_blank" rel="noopener" data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</a>
+              </div>
+            </div>
+          </article>
+
           <article class="project" id="project-gymos">
             <a class="shot" href="https://ibrheamkhalaf88-collab.github.io/GymOS/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <span class="shot-bar">ibrheamkhalaf88-collab.github.io/GymOS</span>
@@ -1203,25 +1650,74 @@
             </div>
           </article>
 
-          <article class="project" id="project-zain">
-            <a class="shot" href="https://zain-pharmacy.pages.dev" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <span class="shot-bar">zain-pharmacy.pages.dev</span>
-              <span class="shot-panel">
-                <strong data-ar="صيدلية زين" data-en="Zain Pharmacy">صيدلية زين</strong>
-                <span data-ar="غزة، فلسطين" data-en="Gaza, Palestine">غزة، فلسطين</span>
-              </span>
-            </a>
+          <article class="project" id="project-calendar">
+            <div class="shot" aria-hidden="true">
+              <span class="shot-bar">Tasks Calendar · Desktop</span>
+              <img src="images/tasks-calendar.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+              <img class="shot-float" src="images/tasks-timer.jpg" alt="" width="570" height="168" decoding="async">
+            </div>
             <div>
-              <p class="project-kind"><span class="badge" data-ar="مشروع لعميل" data-en="Client project">مشروع لعميل</span><span data-ar="موقع ونظام إدارة" data-en="Website and admin system">موقع ونظام إدارة</span></p>
-              <h3 data-ar="صيدلية زين" data-en="Zain Pharmacy">صيدلية زين</h3>
-              <p data-ar="موقع ونظام إدارة لصيدلية زين في غزة: عرض منتجات، لوحة تحكم للإدارة والفروع، ونشر تلقائي ومراقبة على Cloudflare." data-en="A website and management system for Zain Pharmacy in Gaza: a product catalog, an admin dashboard for staff and branches, and automated deploys and monitoring on Cloudflare.">موقع ونظام إدارة لصيدلية زين في غزة: عرض منتجات، لوحة تحكم للإدارة والفروع، ونشر تلقائي ومراقبة على Cloudflare.</p>
-              <span class="stack">JavaScript · Cloudflare Pages · GitHub Actions · RTL</span>
+              <p class="project-kind" data-ar="برنامج دراسة وتنظيم · مؤقت طاير وكلندر" data-en="Study planner · Floating timer and calendar">برنامج دراسة وتنظيم · مؤقت طاير وكلندر</p>
+              <h3 data-ar="تقويم مهامي" data-en="My Tasks Calendar">تقويم مهامي</h3>
+              <p data-ar="كلندر شهري للمهام والأهداف مع مؤقت تركيز صغير بيضل طاير فوق كل البرامج وأنت بتدرس، وملخص نهاية اليوم وتقرير إنتاجية شهري." data-en="A monthly calendar for tasks and goals, with a small focus timer that floats above every other program while you study, an end-of-day summary and a monthly productivity report.">كلندر شهري للمهام والأهداف مع مؤقت تركيز صغير بيضل طاير فوق كل البرامج وأنت بتدرس، وملخص نهاية اليوم وتقرير إنتاجية شهري.</p>
+              <span class="stack">HTML · CSS · JavaScript · Desktop overlay</span>
               <div class="links">
-                <a class="btn btn-line btn-sm" href="https://zain-pharmacy.pages.dev" target="_blank" rel="noopener" data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</a>
+                <span class="own" data-ar="برنامج شخصي على ويندوز" data-en="A personal tool for Windows">برنامج شخصي على ويندوز</span>
               </div>
             </div>
           </article>
 
+          <article class="project" id="project-meter">
+            <div class="shot" aria-hidden="true">
+              <span class="shot-bar">Laptop Power Meter · Windows</span>
+              <img src="images/power-meter.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <p class="project-kind" data-ar="برنامج ويندوز · قياس الطاقة" data-en="Windows tool · Power monitoring">برنامج ويندوز · قياس الطاقة</p>
+              <h3 data-ar="عداد كهرباء اللابتوب" data-en="Laptop Power Meter">عداد كهرباء اللابتوب</h3>
+              <p data-ar="بيقرأ بيانات البطارية والشاحن من ويندوز كل ثانيتين، وبيعرض السحب بالواط لحظة بلحظة، وبيسجّل الشحنات وبيحسب كلفة الكهرباء." data-en="Reads battery and charger data from Windows every two seconds, shows the live draw in watts, logs charging sessions and works out the electricity cost.">بيقرأ بيانات البطارية والشاحن من ويندوز كل ثانيتين، وبيعرض السحب بالواط لحظة بلحظة، وبيسجّل الشحنات وبيحسب كلفة الكهرباء.</p>
+              <span class="stack">PowerShell · WMI · HTML · JavaScript</span>
+              <div class="links">
+                <span class="own" data-ar="برنامج شخصي على ويندوز" data-en="A personal tool for Windows">برنامج شخصي على ويندوز</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="project-landing">
+            <a class="shot" href="https://zainpharmacy.ps/landing" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <span class="shot-bar">zainpharmacy.ps/landing</span>
+              <img src="images/zain-landing.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+            </a>
+            <div>
+              <p class="project-kind" data-ar="صفحة هبوط · حملة عروض" data-en="Landing page · Offers campaign">صفحة هبوط · حملة عروض</p>
+              <h3 data-ar="لاند بيج عروض صيدلية زين" data-en="Zain Pharmacy offers page">لاند بيج عروض صيدلية زين</h3>
+              <p data-ar="صفحة هبوط لحملة عروض: رسالة واضحة من أول شاشة، منتجات العرض، خطوات الطلب، والفروع، وكل زر بيوصل لواتساب." data-en="A landing page for an offers campaign: one clear message on the first screen, the products on offer, how to order and the branches, with every button leading to WhatsApp.">صفحة هبوط لحملة عروض: رسالة واضحة من أول شاشة، منتجات العرض، خطوات الطلب، والفروع، وكل زر بيوصل لواتساب.</p>
+              <span class="stack">HTML · CSS · JavaScript · RTL</span>
+              <div class="links">
+                <a class="btn btn-line btn-sm" href="https://zainpharmacy.ps/landing" target="_blank" rel="noopener" data-ar="افتح الصفحة" data-en="Open the page">افتح الصفحة</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="project-focus">
+            <a class="shot" href="https://ibrheamkhalaf88-collab.github.io/FocusStudy/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <span class="shot-bar">ibrheamkhalaf88-collab.github.io/FocusStudy</span>
+              <img src="images/focusstudy.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+            </a>
+            <div>
+              <p class="project-kind" data-ar="برنامج دراسة · ويب وويندوز وأندرويد" data-en="Study app · Web, Windows and Android">برنامج دراسة · ويب وويندوز وأندرويد</p>
+              <h3 data-ar="فوكس" data-en="FocusStudy">فوكس</h3>
+              <p data-ar="برنامج دراسة وتركيز: مؤقت بومودورو، مهام، تمارين تنفس، أصوات طبيعة، وإحصائيات أسبوعية." data-en="A study and focus app: Pomodoro timer, tasks, breathing exercises, nature sounds and weekly statistics.">برنامج دراسة وتركيز: مؤقت بومودورو، مهام، تمارين تنفس، أصوات طبيعة، وإحصائيات أسبوعية.</p>
+              <span class="stack">JavaScript · Electron · Capacitor · PWA · Web Audio</span>
+              <div class="links">
+                <a class="btn btn-line btn-sm" href="https://ibrheamkhalaf88-collab.github.io/FocusStudy/" target="_blank" rel="noopener" data-ar="افتح التطبيق" data-en="Open the app">افتح التطبيق</a>
+                <a class="text-link" href="https://github.com/ibrheamkhalaf88-collab/FocusStudy" target="_blank" rel="noopener" data-ar="الكود على GitHub" data-en="Code on GitHub">الكود على GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="compact">
           <article class="project" id="project-beauty">
             <a class="shot" href="https://beauty-zone-sepia.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <span class="shot-bar">beauty-zone-sepia.vercel.app</span>
@@ -1277,21 +1773,6 @@
         <h3 class="more-title" id="more-projects" data-ar="مشاريع أخرى" data-en="More projects">مشاريع أخرى</h3>
         <ul class="more">
           <li>
-            <h4>FocusStudy</h4>
-            <p data-ar="تطبيق دراسة وتركيز: بومودورو، مهام، تمارين تنفس، وموسيقى. على الويب وويندوز وأندرويد." data-en="A study and focus app: Pomodoro, tasks, breathing exercises and music. On web, Windows and Android.">تطبيق دراسة وتركيز: بومودورو، مهام، تمارين تنفس، وموسيقى. على الويب وويندوز وأندرويد.</p>
-            <div class="row-links">
-              <a class="text-link" href="https://ibrheamkhalaf88-collab.github.io/FocusStudy/" target="_blank" rel="noopener" data-ar="افتح" data-en="Open">افتح</a>
-              <a class="text-link" href="https://github.com/ibrheamkhalaf88-collab/FocusStudy" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </li>
-          <li>
-            <h4 data-ar="فزعة" data-en="Fazaa">فزعة</h4>
-            <p data-ar="تطبيق حملة «فزعة»، حملة 16 يوماً لدعم المرأة." data-en="The app for Fazaa, a 16-day campaign supporting women.">تطبيق حملة «فزعة»، حملة 16 يوماً لدعم المرأة.</p>
-            <div class="row-links">
-              <a class="text-link" href="https://fazaa.ibrheam-app.workers.dev/" target="_blank" rel="noopener" data-ar="افتح" data-en="Open">افتح</a>
-            </div>
-          </li>
-          <li>
             <h4 data-ar="بوت طلبات تيليجرام" data-en="Telegram order bot">بوت طلبات تيليجرام</h4>
             <p data-ar="بوت طلبات للمطاعم والمقاهي والصيدليات: قائمة، سلة، تأكيد طلب، وإشعارات للمسؤول." data-en="An order bot for restaurants, cafés and pharmacies: menu, cart, order confirmation, and admin notifications.">بوت طلبات للمطاعم والمقاهي والصيدليات: قائمة، سلة، تأكيد طلب، وإشعارات للمسؤول.</p>
             <div class="row-links">
@@ -1332,6 +1813,13 @@
         </div>
         <ul class="videos">
           <li>
+            <video controls preload="none" playsinline poster="videos/posters/solofresh-zain.jpg" aria-labelledby="v5">
+              <source src="videos/solofresh-zain.mp4" type="video/mp4">
+            </video>
+            <h3 id="v5" data-ar="إعلان سولوفريش" data-en="Solofresh ad">إعلان سولوفريش</h3>
+            <p data-ar="موشن جرافيك لعرض صيدلية زين" data-en="Motion graphics for a Zain Pharmacy offer">موشن جرافيك لعرض صيدلية زين</p>
+          </li>
+          <li>
             <video controls preload="none" playsinline poster="videos/posters/taqat-programming-ad-v2.jpg" aria-labelledby="v1">
               <source src="videos/taqat-programming-ad-v2.mp4" type="video/mp4">
             </video>
@@ -1352,14 +1840,76 @@
             <h3 id="v3" data-ar="إعلان منتج بالذكاء الاصطناعي" data-en="AI product ad">إعلان منتج بالذكاء الاصطناعي</h3>
             <p data-ar="إعلان نظارات مولّد بأدوات AI" data-en="An eyewear ad made with AI tools">إعلان نظارات مولّد بأدوات AI</p>
           </li>
-          <li>
-            <video controls preload="none" playsinline poster="videos/posters/whatsapp-2026-09-26.jpg" aria-labelledby="v4">
-              <source src="videos/whatsapp-2026-09-26.mp4" type="video/mp4">
-            </video>
-            <h3 id="v4" data-ar="مونتاج فيديو" data-en="Video edit">مونتاج فيديو</h3>
-            <p data-ar="فيديو متحدث مع مؤثرات وصور متحركة" data-en="A talking-head video with motion overlays">فيديو متحدث مع مؤثرات وصور متحركة</p>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="certs" aria-labelledby="certs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="certs-title" data-ar="شهادات وتطوع" data-en="Certificates and volunteering">شهادات وتطوع</h2>
+          <p data-ar="تطوع ودورات أنهيتها بالبرمجة والأمن السيبراني والشبكات. اضغط على أي شهادة لتشوفها كاملة." data-en="Volunteering, and courses I completed in programming, cybersecurity and networking. Open any certificate to see it in full.">تطوع ودورات أنهيتها بالبرمجة والأمن السيبراني والشبكات. اضغط على أي شهادة لتشوفها كاملة.</p>
+        </div>
+        <article class="volunteer">
+          <a class="volunteer-doc" href="images/certs/spark-volunteering.jpg" target="_blank" rel="noopener" aria-labelledby="volunteer-title">
+            <img src="images/certs/spark-volunteering.jpg" alt="" width="1000" height="1414" decoding="async" fetchpriority="low">
+          </a>
+          <div>
+            <p class="project-kind" data-ar="شهادة تطوع · SPARK للابتكار والإبداع" data-en="Volunteering certificate · SPARK for Innovation and Creativity">شهادة تطوع · SPARK للابتكار والإبداع</p>
+            <h3 id="volunteer-title" data-ar="الفريق الرقمي لحملة 16 يوماً لمناهضة العنف ضد المرأة" data-en="Digital team, 16 Days of Activism against Gender-Based Violence">الفريق الرقمي لحملة 16 يوماً لمناهضة العنف ضد المرأة</h3>
+            <p data-ar="تطوعت ضمن فريق من خمسة أشخاص. بنينا خريطة تعهّد تفاعلية لغزة، وتطبيق «فزعة» لدعم البنات اللي بيتعرضن للابتزاز الإلكتروني، وصفحة للحملة، وفيديوهات قصيرة ومنشوراتها." data-en="I volunteered in a team of five. We built an interactive pledge map of Gaza, the Fazaa web app for girls facing online blackmail, the campaign landing page, short videos and its social posts.">تطوعت ضمن فريق من خمسة أشخاص. بنينا خريطة تعهّد تفاعلية لغزة، وتطبيق «فزعة» لدعم البنات اللي بيتعرضن للابتزاز الإلكتروني، وصفحة للحملة، وفيديوهات قصيرة ومنشوراتها.</p>
+            <span class="volunteer-date" data-ar="25 نوفمبر – 10 ديسمبر 2026" data-en="25 November – 10 December 2026">25 نوفمبر – 10 ديسمبر 2026</span>
+            <div class="links">
+              <a class="btn btn-line btn-sm" href="https://fazaa.ibrheam-app.workers.dev/" target="_blank" rel="noopener" data-ar="افتح تطبيق فزعة" data-en="Open Fazaa">افتح تطبيق فزعة</a>
+              <a class="text-link" href="images/certs/spark-volunteering.jpg" target="_blank" rel="noopener" data-ar="شوف الشهادة" data-en="View certificate">شوف الشهادة</a>
+            </div>
+          </div>
+        </article>
+        <ul class="certs">
+          <li class="cert">
+            <a href="images/certs/pentest.jpg" target="_blank" rel="noopener">
+              <img src="images/certs/pentest.jpg" alt="" width="798" height="600" decoding="async" fetchpriority="low">
+              <h3 data-ar="اختبار اختراق تطبيقات الويب" data-en="Web Application Penetration Testing">اختبار اختراق تطبيقات الويب</h3>
+            </a>
+            <p data-ar="دخيل · 30 ساعة · 2026" data-en="Dakhel · 30 hours · 2026">دخيل · 30 ساعة · 2026</p>
+          </li>
+          <li class="cert">
+            <a href="images/certs/java.jpg" target="_blank" rel="noopener">
+              <img src="images/certs/java.jpg" alt="" width="894" height="600" decoding="async" fetchpriority="low">
+              <h3 data-ar="دورة Java المهنية" data-en="Professional Java Course">دورة Java المهنية</h3>
+            </a>
+            <p data-ar="البداية للاستشارات والتدريب · 40 ساعة · 2026" data-en="Asl Al-Bidaya Consulting &amp; Training · 40 hours · 2026">البداية للاستشارات والتدريب · 40 ساعة · 2026</p>
+          </li>
+          <li class="cert">
+            <a href="images/certs/ai-fluency.jpg" target="_blank" rel="noopener">
+              <img src="images/certs/ai-fluency.jpg" alt="" width="730" height="552" decoding="async" fetchpriority="low">
+              <h3 data-ar="AI Fluency: Framework &amp; Foundations" data-en="AI Fluency: Framework &amp; Foundations">AI Fluency: Framework &amp; Foundations</h3>
+            </a>
+            <p data-ar="Anthropic · 2026" data-en="Anthropic · 2026">Anthropic · 2026</p>
+          </li>
+          <li class="cert">
+            <a href="images/certs/digital-media.jpg" target="_blank" rel="noopener">
+              <img src="images/certs/digital-media.jpg" alt="" width="814" height="566" decoding="async" fetchpriority="low">
+              <h3 data-ar="الإعلام الرقمي" data-en="Digital Media">الإعلام الرقمي</h3>
+            </a>
+            <p data-ar="SPARK · 30 ساعة · 2026" data-en="SPARK for Innovation &amp; Creativity · 30 hours · 2026">SPARK · 30 ساعة · 2026</p>
+          </li>
+          <li class="cert">
+            <a href="images/certs/hardware.jpg" target="_blank" rel="noopener">
+              <img src="images/certs/hardware.jpg" alt="" width="898" height="600" decoding="async" fetchpriority="low">
+              <h3 data-ar="صيانة الحاسوب والشبكات وكاميرات المراقبة" data-en="Hardware, Networking &amp; IP Surveillance">صيانة الحاسوب والشبكات وكاميرات المراقبة</h3>
+            </a>
+            <p data-ar="Hitik · 20 ساعة · 2024" data-en="Hitik · 20 hours · 2024">Hitik · 20 ساعة · 2024</p>
+          </li>
+          <li class="cert">
+            <a href="images/certs/earth-prize.jpg" target="_blank" rel="noopener">
+              <img src="images/certs/earth-prize.jpg" alt="" width="846" height="596" decoding="async" fetchpriority="low">
+              <h3 data-ar="الخطابة ومحاكاة الدبلوماسية" data-en="Public Speaking &amp; Diplomacy Simulation">الخطابة ومحاكاة الدبلوماسية</h3>
+            </a>
+            <p data-ar="The Earth Prize · 20 ساعة · 2026" data-en="The Earth Prize · 20 hours · 2026">The Earth Prize · 20 ساعة · 2026</p>
           </li>
         </ul>
+        <p class="certs-more" data-ar="وكمان: اللغة الإنجليزية Level 8 من AMIDEAST بنتيجة 88.1% (2022)، وBuilding with the Claude API من Anthropic (2026)." data-en="Also: English Level 8 at AMIDEAST, 88.1% (2022), and Building with the Claude API by Anthropic (2026).">وكمان: اللغة الإنجليزية Level 8 من AMIDEAST بنتيجة 88.1% (2022)، وBuilding with the Claude API من Anthropic (2026).</p>
       </div>
     </section>
 
@@ -1370,7 +1920,7 @@
         </div>
         <div class="about-grid">
           <div>
-            <p class="story" data-ar="اسمي إبراهيم خلف، طالب هندسة من غزة أحب التقنية منذ الصغر. أتعلم بالممارسة، وأبني مشاريع حقيقية لحل مشاكل واقعية. أعمل كمطوّر مستقل، وأقود فريقاً صغيراً لتنفيذ المشاريع الكبيرة." data-en="I'm Ibrahim Khalaf, an engineering student from Gaza who has loved technology since childhood. I learn by doing, building real projects that solve real problems. I work as a freelance developer and lead a small team for larger projects.">اسمي إبراهيم خلف، طالب هندسة من غزة أحب التقنية منذ الصغر. أتعلم بالممارسة، وأبني مشاريع حقيقية لحل مشاكل واقعية. أعمل كمطوّر مستقل، وأقود فريقاً صغيراً لتنفيذ المشاريع الكبيرة.</p>
+            <p class="story" data-ar="اسمي إبراهيم خلف، طالب هندسة من غزة أحب التقنية منذ الصغر. أتعلم بالممارسة، وأبني مشاريع حقيقية لحل مشاكل واقعية. أعمل كمطوّر مستقل، وأقود فريقاً صغيراً لتنفيذ المشاريع الكبيرة." data-en="I'm Ibrheam Khalaf, an engineering student from Gaza who has loved technology since childhood. I learn by doing, building real projects that solve real problems. I work as a freelance developer and lead a small team for larger projects.">اسمي إبراهيم خلف، طالب هندسة من غزة أحب التقنية منذ الصغر. أتعلم بالممارسة، وأبني مشاريع حقيقية لحل مشاكل واقعية. أعمل كمطوّر مستقل، وأقود فريقاً صغيراً لتنفيذ المشاريع الكبيرة.</p>
             <dl class="facts">
               <div>
                 <dt data-ar="الدراسة" data-en="Study">الدراسة</dt>
@@ -1472,10 +2022,17 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span data-ar="© 2026 إبراهيم خلف" data-en="© 2026 Ibrahim Khalaf">© 2026 إبراهيم خلف</span>
+      <span data-ar="© 2026 إبراهيم خلف" data-en="© 2026 Ibrheam Khalaf">© 2026 إبراهيم خلف</span>
       <a href="#top" data-ar="ارجع لأعلى الصفحة" data-en="Back to top">ارجع لأعلى الصفحة</a>
     </div>
   </footer>
+
+  <p class="intro-hint" aria-hidden="true" data-ar="اضغط للتخطي" data-en="Click to skip">اضغط للتخطي</p>
+
+  <button class="fx-toggle" id="fxToggle" type="button" aria-pressed="false" aria-label="إيقاف الحركة" data-aria-ar="إيقاف الحركة" data-aria-en="Pause motion">
+    <svg class="pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>
+    <svg class="play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
+  </button>
 
   <script>
     // Upwork / CV: paste the URL here and the row shows up in the contact list
@@ -1492,7 +2049,7 @@
     const WA_NUMBER = '972568802803';
     const WA_TEXT = {
       ar: 'مرحباً إبراهيم، أريد التحدث معك عن مشروع',
-      en: "Hi Ibrahim, I'd like to talk to you about a project"
+      en: "Hi Ibrheam, I'd like to talk to you about a project"
     };
 
     // ---- language ----
@@ -1517,6 +2074,7 @@
       document.querySelectorAll('.wa-link').forEach((a) => {
         a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT[lang]);
       });
+      dispatchEvent(new Event('langchange-page'));
       if (remember) {
         try { localStorage.setItem('lang', lang); } catch (e) {}
       }
@@ -1570,38 +2128,807 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.observe(s));
 
-    // ---- terminal: types each command once, then shows its link ----
-    (function typeTerminal() {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const terminal = document.getElementById('terminal');
-      if (reduce || !terminal) return;
-      const rows = Array.from(terminal.querySelectorAll('.terminal-body li')).filter((li) => li.querySelector('.type'));
-      const texts = rows.map((li) => li.querySelector('.type').textContent);
-      rows.forEach((li) => { li.querySelector('.type').textContent = ''; });
-      terminal.classList.add('is-typing');
+    // ---- controlled detonation: one particle system that travels down the whole page ----
+    // Shapes assemble, compress, explode into the next one; scrolling scatters them into dust;
+    // the dust gathers again as a halo around the contact button.
+    (function detonation() {
+      const root = document.documentElement;
+      const canvas = document.getElementById('fx');
+      const ctx = canvas.getContext('2d');
+      const stage = document.getElementById('stage');
+      const caption = document.getElementById('stageCaption');
+      const hero = document.getElementById('top');
+      const contactBtn = document.querySelector('#contact .wa-link');
+      const toggle = document.getElementById('fxToggle');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const small = matchMedia('(max-width: 1020px)').matches;
 
-      let r = 0;
-      function nextRow() {
-        if (r >= rows.length) {
-          terminal.classList.remove('is-typing');
+      const COLORS = ['#EDE6D6', '#7DB58E', '#E2774A', '#A3B2A8', '#FFC58A']; // sand, olive, clay, sage, hot
+      const RGB = COLORS.slice(0, 4).map((c) => [1, 3, 5].map((i) => parseInt(c.substr(i, 2), 16)));
+      const N = small ? 1100 : 3400;
+      const DUST = small ? 90 : 260;
+      const HALO = small ? 220 : 460;
+      const IMPULSE = small ? [260, 850] : [450, 1500];
+      const SPRING = 115;
+      const DAMP = 18;
+      const STEP = 1 / 120;
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const smooth = (v) => v * v * (3 - 2 * v);
+      const rand = (a, b) => a + Math.random() * (b - a);
+
+      // ---- shapes, drawn once off screen and sampled into points ----
+      const [SAND, OLIVE, CLAY, SAGE] = COLORS;
+      function box(c, x, y, w, h, r, color, line) {
+        c.beginPath();
+        c.roundRect(x, y, w, h, r);
+        if (line) { c.lineWidth = line; c.strokeStyle = color; c.stroke(); }
+        else { c.fillStyle = color; c.fill(); }
+      }
+      function path(c, pts, color, width) {
+        c.beginPath();
+        pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])));
+        c.lineWidth = width; c.strokeStyle = color; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke();
+      }
+      const SHAPES = [
+        { text: 'build your-idea', draw(c) {
+          path(c, [[118, 110], [32, 200], [118, 290]], SAND, 30);
+          path(c, [[232, 84], [168, 316]], CLAY, 30);
+          path(c, [[282, 110], [368, 200], [282, 290]], SAND, 30);
+        } },
+        { text: 'ship splitease', draw(c) {
+          box(c, 112, 18, 176, 364, 30, SAND, 13);
+          box(c, 172, 36, 56, 9, 4, SAND);
+          box(c, 138, 66, 124, 70, 12, OLIVE);
+          [156, 200, 244].forEach((y, i) => {
+            box(c, 138, y, 30, 30, 15, i === 1 ? CLAY : OLIVE);
+            box(c, 178, y + 3, 84, 8, 4, SAGE);
+            box(c, 178, y + 18, 54, 8, 4, SAGE);
+          });
+          box(c, 138, 298, 124, 40, 20, CLAY);
+        } },
+        { text: 'ship gymos', draw(c) {
+          box(c, 14, 60, 372, 280, 20, SAND, 12);
+          box(c, 36, 84, 56, 232, 10, SAGE);
+          [0, 1, 2].forEach((i) => box(c, 112 + i * 86, 84, 72, 50, 8, [OLIVE, SAGE, CLAY][i]));
+          [70, 110, 86, 140, 120, 158].forEach((h, i) => box(c, 114 + i * 42, 316 - h, 28, h, 5, i === 5 ? CLAY : OLIVE));
+        } },
+        { text: 'launch', launch: true, draw(c) {
+          c.fillStyle = SAND;
+          c.beginPath();
+          c.moveTo(200, 14);
+          c.bezierCurveTo(268, 76, 270, 180, 252, 270);
+          c.lineTo(148, 270);
+          c.bezierCurveTo(130, 180, 132, 76, 200, 14);
+          c.fill();
+          c.globalCompositeOperation = 'destination-out';
+          c.beginPath(); c.arc(200, 134, 32, 0, 7); c.fill();
+          c.globalCompositeOperation = 'source-over';
+          c.beginPath(); c.arc(200, 134, 25, 0, 7); c.lineWidth = 10; c.strokeStyle = OLIVE; c.stroke();
+          c.fillStyle = CLAY;
+          [[140, 190, 84, 306, 146, 274], [260, 190, 316, 306, 254, 274]].forEach((t) => {
+            c.beginPath(); c.moveTo(t[0], t[1]); c.lineTo(t[2], t[3]); c.lineTo(t[4], t[5]); c.fill();
+          });
+          c.beginPath(); c.moveTo(164, 284); c.lineTo(236, 284); c.lineTo(200, 386); c.fill();
+        } }
+      ];
+      SHAPES.splice(3, 0, { text: 'work remotely <b>UTC+2</b>', spin: true, globe: true, draw(c) {
+        c.lineWidth = 9;
+        c.strokeStyle = OLIVE;
+        [148, 100, 45].forEach((r) => { c.beginPath(); c.ellipse(200, 200, r, 148, 0, 0, 7); c.stroke(); });
+        c.strokeStyle = SAND;
+        [-80, 0, 80].forEach((y) => { const w = Math.sqrt(148 * 148 - y * y); c.beginPath(); c.moveTo(200 - w, 200 + y); c.lineTo(200 + w, 200 + y); c.stroke(); });
+        c.strokeStyle = CLAY; c.beginPath(); c.ellipse(200, 200, 194, 60, -0.35, 0, 7); c.stroke();
+      } });
+
+      // ---- GPU particles: real 3D shapes, positions computed in the vertex shader ----
+      // Falls back to the Canvas 2D particles below when WebGL2 is missing.
+      const glCanvas = document.getElementById('gl');
+      const GL_N = small ? 9000 : 26000;
+      const GL_DUST = small ? 90 : 280;
+      const GL_HALO = small ? 260 : 620;
+      const gpu = reduce ? null : initGpu();
+
+      function solid3d(shape, found, edge, colorOf) {
+        const out = new Float32Array(GL_N * 4);
+        const half = {}; // half width of the body per row, for shapes turned on a lathe
+        if (shape.launch) found.forEach((p) => {
+          const c = colorOf(p), col = p % 400, row = (p / 400) | 0;
+          if (c === 0 || row >= 284) half[row] = Math.max(half[row] || 0, Math.abs(col - 200));
+        });
+        for (let i = 0; i < GL_N; i++) {
+          const from = Math.random() < 0.62 ? edge : found;
+          const p = shape.launch ? found[(Math.random() * found.length) | 0] : from[(Math.random() * from.length) | 0];
+          const c = colorOf(p), row = (p / 400) | 0;
+          let X = ((p % 400) + Math.random()) / 200 - 1, Y = (row + Math.random()) / 200 - 1, Z;
+          if (shape.launch) {
+            const w = (half[row] || 1) / 200;
+            if (c === 0 || row >= 284) { // body and flame: surface of revolution
+              const a = Math.random() * Math.PI * 2;
+              X = Math.cos(a) * w; Z = Math.sin(a) * w;
+              if (Math.abs(Z) > w * 0.5 && Math.hypot(X, Y + 0.33) < 0.15) Z = 0, X = w * (X < 0 ? -1 : 1);
+            } else if (c === 1) { // window, front and back
+              Z = Math.sqrt(Math.max(0, w * w - X * X)) * (Math.random() < 0.5 ? -1.03 : 1.03);
+            } else { // fins, four of them
+              const q = ((Math.random() * 4) | 0) * Math.PI / 2, r = X;
+              X = r * Math.cos(q); Z = r * Math.sin(q);
+            }
+          } else {
+            // extruded slab: contour points fill the side walls, the rest sit on the two faces
+            const d = shape.depth || 0.11;
+            Z = from === edge && Math.random() < 0.5 ? rand(-d, d) : (Math.random() < 0.7 ? -d : d);
+          }
+          out.set([X, Y, Z, c], i * 4);
+        }
+        return out;
+      }
+      function globe3d() {
+        const out = new Float32Array(GL_N * 4);
+        for (let i = 0; i < GL_N; i++) {
+          let p, c;
+          const a = Math.random() * Math.PI * 2, k = Math.random();
+          if (k < 0.2) { // orbit
+            const r = 1.02 + rand(-0.012, 0.012), t = 0.42;
+            p = [Math.cos(a) * r, Math.sin(a) * r * Math.sin(t), Math.sin(a) * r * Math.cos(t)]; c = 2;
+          } else {
+            const R = 0.74;
+            let lat, lon;
+            if (k < 0.6) { lat = (((Math.random() * 9) | 0) - 4) * 0.32; lon = a; c = 1; }
+            else { lat = Math.asin(rand(-1, 1)); lon = ((Math.random() * 14) | 0) * Math.PI / 7; c = 0; }
+            p = [Math.cos(lat) * Math.cos(lon) * R, Math.sin(lat) * R, Math.cos(lat) * Math.sin(lon) * R];
+          }
+          out.set([p[0], p[1], p[2], c], i * 4);
+        }
+        return out;
+      }
+
+      function initGpu() {
+        const gl = glCanvas.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'high-performance' });
+        if (!gl) return null;
+        const vs = `#version 300 es
+        precision highp float;
+        in vec4 aA; in vec4 aB; in vec4 aR;
+        uniform vec2 uRes, uCenter; uniform vec3 uHit; uniform vec4 uHalo; uniform mat3 uRot;
+        uniform float uS, uClock, uFree, uTime, uLift, uPrevLift, uPower, uTwist, uScatter, uGather, uScroll, uDpr, uFade, uSqueeze;
+        uniform vec4 uShock; uniform int uDust, uHaloN;
+        out vec4 vColor; out float vSoft;
+        const vec3 SAND = vec3(.929,.902,.839), OLIVE = vec3(.49,.71,.557), CLAY = vec3(.886,.467,.29), SAGE = vec3(.64,.7,.66), HOT = vec3(1.,.8,.52);
+        vec3 pal(float i) { return i < .5 ? SAND : i < 1.5 ? OLIVE : i < 2.5 ? CLAY : SAGE; }
+        vec3 burst(vec3 p, float t) {
+          vec3 d = normalize(p - uHit + (aR.xyz - .5) * .9 + 1e-4);
+          float lobes = .8 + .4 * sin(atan(d.y, d.x) * 5. + uTwist) + .2 * sin(atan(d.y, d.x) * 2. - uTwist);
+          float reach = (.55 + 2.9 * aR.w * aR.w) * lobes * uPower;
+          vec3 q = p + d * reach * (1. - exp(-4.6 * t));
+          float a = t * 1.1 * (aR.x - .35);
+          q.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * q.xz;
+          q.y += .3 * t * t;
+          return q;
+        }
+        float ease(float x) { x = clamp(x, 0., 1.); return x * x * x * (x * (x * 6. - 15.) + 10.); }
+        void main() {
+          float heat, e = 1.; vec3 p;
+          vec3 B = aB.xyz * uSqueeze; B.y += uLift;
+          if (uFree > .5) {
+            p = burst(B, uClock);
+            heat = 1. - smoothstep(.0, 1., uClock);
+          } else {
+            e = ease((uClock - aR.x * .5) / 1.05);
+            vec3 A = aA.xyz; A.y += uPrevLift;
+            vec3 from = burst(A, .5 + uClock);
+            p = mix(from, B, e);
+            float arc = sin(e * 3.1416);
+            p += arc * .5 * vec3(aR.y - .5, aR.z - .5, aR.w - .5);
+            heat = (1. - e) * (1. - smoothstep(.5, 1.5, uClock + .5));
+          }
+          float s = clamp(uScatter / .75, 0., 1.);
+          p = mix(p, burst(p * (1. + s * .6), .9), s * s);
+          vec3 r = uRot * p;
+          float persp = 2.6 / max(.5, 2.6 + r.z);
+          vec2 pos = uCenter + r.xy * uS * persp;
+
+          float toDust = smoothstep(.45, 1., uScatter);
+          float span = uRes.y + 120.;
+          vec2 dust = vec2(aR.x * uRes.x, mod(aR.y * span - uScroll * (.08 + aR.z * .45), span) - 60.);
+          pos = mix(pos, dust, toDust);
+          float a = aR.x * 6.2832 + uTime * (.3 + aR.z * .5), spread = 8. + aR.y * aR.y * 26.;
+          vec2 halo = uHalo.xy + vec2(cos(a), sin(a)) * (uHalo.zw + spread);
+          float g = uGather * uGather * (3. - 2. * uGather);
+          pos = mix(pos, halo, g);
+
+          vec2 away = pos - uShock.xy; float dist = length(away) + 1.;
+          float wave = exp(-pow((dist - uShock.z * 950.) / 110., 2.)) * exp(-uShock.z * 3.2) * uShock.w;
+          pos += away / dist * wave * 95.;
+          heat = max(heat, wave);
+
+          float glint = pow(max(0., cos(p.y * 1.7 + p.x * .9 - uTime * 1.5)), 26.) * e * (1. - uFree);
+          vec3 col = mix(pal(aA.w), pal(aB.w), uFree > .5 ? 1. : e);
+          col *= mix(.5, 1.12, clamp(.5 - r.z * .75, 0., 1.));
+          col = mix(col, mix(CLAY, HOT, aR.y), clamp(heat, 0., 1.)) + glint * .45;
+
+          bool isDust = gl_VertexID < uDust, isHalo = gl_VertexID < uHaloN;
+          float alpha = mix(.8, isDust ? .42 : 0., toDust);
+          alpha = mix(alpha, isHalo ? .85 : 0., g);
+          bool soft = aR.z > .988;
+          float size = (1.05 + 1.5 * aR.y * aR.y) * mix(clamp(uS / 270., .62, 1.15) * persp, 1.1, toDust);
+          vSoft = soft ? 1. : 0.;
+          if (soft) { size *= 8.; alpha *= .13 * (1. - toDust); }
+          gl_PointSize = min(size * uDpr * 1.7, 90.);
+          vColor = vec4(col, alpha * uFade * clamp((2.6 + r.z) * 1.4, .15, 1.));
+          gl_Position = vec4(pos.x / uRes.x * 2. - 1., 1. - pos.y / uRes.y * 2., 0., 1.);
+        }`;
+        const fs = `#version 300 es
+        precision mediump float;
+        in vec4 vColor; in float vSoft; out vec4 o;
+        void main() {
+          float d = length(gl_PointCoord - .5) * 2.;
+          float a = vColor.a * (vSoft > .5 ? smoothstep(1., 0., d) : smoothstep(1., .35, d));
+          o = vec4(vColor.rgb * a, a * .45); // half additive: dense areas glow, sparse ones stay crisp
+        }`;
+        const prog = gl.createProgram();
+        for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh);
+        }
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+        gl.useProgram(prog);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        const u = {};
+        for (let i = 0; i < gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i++) {
+          const name = gl.getActiveUniform(prog, i).name;
+          u[name] = gl.getUniformLocation(prog, name);
+        }
+        const loc = ['aA', 'aB', 'aR'].map((n) => gl.getAttribLocation(prog, n));
+        loc.forEach((l) => gl.enableVertexAttribArray(l));
+        const buffer = (data) => {
+          const b = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+          return b;
+        };
+        const seeds = new Float32Array(GL_N * 4), cloud = new Float32Array(GL_N * 4);
+        for (let i = 0; i < seeds.length; i++) { seeds[i] = Math.random(); cloud[i] = i % 4 === 3 ? 0 : rand(-1.6, 1.6); }
+        const seedBuf = buffer(seeds);
+        return { gl, u, loc, buffer, seedBuf, cloud: buffer(cloud), shapes: [], count: GL_N, prev: -1, prevLift: 0, power: 1, twist: 0, hit: [0, 0, 0], shock: [0, 0, 9, 0], lost: false };
+      }
+
+      function gpuBind(l, b) {
+        const { gl } = gpu;
+        gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 0, 0);
+      }
+      function gpuDraw(scatter, gather, sc, speed) {
+        const { gl, u, loc } = gpu;
+        gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gpuBind(loc[0], gpu.prev === -2 ? gpu.greeting : gpu.prev < 0 ? gpu.cloud : gpu.shapes[gpu.prev]);
+        gpuBind(loc[1], intro || gpu.prevIsGreeting ? gpu.greeting : gpu.shapes[current]);
+        const v = view(sc);
+        gpuBind(loc[2], gpu.seedBuf);
+        const ca = Math.cos(angle), sa = Math.sin(angle), ct = Math.cos(tiltX), st = Math.sin(tiltX);
+        gl.uniformMatrix3fv(u.uRot, false, [ca, sa * st, -sa * ct, 0, ct, st, sa, -ca * st, ca * ct]);
+        gl.uniform2f(u.uRes, W, H); gl.uniform2f(u.uCenter, v.x, v.y);
+        gl.uniform1f(u.uS, v.s); gl.uniform1f(u.uTime, time);
+        gl.uniform1f(u.uPrevLift, gpu.prevLift);
+        gl.uniform1f(u.uPower, gpu.power); gl.uniform1f(u.uTwist, gpu.twist);
+        gl.uniform3fv(u.uHit, gpu.hit);
+        gl.uniform1f(u.uScatter, scatter); gl.uniform1f(u.uGather, gather);
+        gl.uniform4f(u.uHalo, haloDoc.x, haloDoc.y - sc, haloDoc.w, haloDoc.h);
+        gl.uniform1f(u.uDpr, dpr);
+        gl.uniform1i(u.uDust, GL_DUST); gl.uniform1i(u.uHaloN, GL_HALO);
+        gl.uniform1f(u.uFree, phase === 'free' ? 1 : 0);
+        gl.uniform1f(u.uSqueeze, phase === 'squeeze' ? 1 - 0.24 * Math.pow(clamp(clock / 0.24), 3) : 1);
+        gl.uniform4fv(u.uShock, gpu.shock);
+        const n = scatter >= 1 ? (gather > 0 ? GL_HALO : GL_DUST) : gpu.count;
+        // light trails: the same instant drawn again a few milliseconds earlier
+        const moving = phase === 'free' || phase === 'launch' || (phase === 'in' && clock < 1.3);
+        const rushing = scatter >= 1 && Math.abs(speed) > 6;
+        const ghosts = moving && scatter < 1 ? (small ? 2 : 5) : rushing ? 6 : 0;
+        for (let k = ghosts; k >= 0; k--) {
+          const c = Math.max(0, clock - k * 0.011);
+          gl.uniform1f(u.uClock, c);
+          gl.uniform1f(u.uLift, phase === 'launch' ? liftAt(c) / box0.s : phase === 'free' ? gpu.freeLift : 0);
+          gl.uniform1f(u.uScroll, sc - (rushing ? k * speed * 0.5 : 0));
+          gl.uniform1f(u.uFade, k ? 0.42 * (1 - k / (ghosts + 1)) : 1);
+          gl.drawArrays(gl.POINTS, 0, n);
+        }
+      }
+
+      SHAPES.forEach((shape) => {
+        const off = document.createElement('canvas');
+        off.width = off.height = 400;
+        const c = off.getContext('2d', { willReadFrequently: true });
+        shape.draw(c);
+        const px = c.getImageData(0, 0, 400, 400).data;
+        const solid = (p) => px[p * 4 + 3] > 200;
+        const found = [], edge = []; // most particles go to contours so the silhouette reads crisply
+        for (let p = 1600; p < 158400; p++) {
+          if (!solid(p)) continue;
+          found.push(p);
+          if (!solid(p - 4) || !solid(p + 4) || !solid(p - 1600) || !solid(p + 1600)) edge.push(p);
+        }
+        const colorOf = (p) => {
+          let best = 1e9, k0 = 0;
+          RGB.forEach((rgb, k) => {
+            const d = Math.abs(rgb[0] - px[p * 4]) + Math.abs(rgb[1] - px[p * 4 + 1]) + Math.abs(rgb[2] - px[p * 4 + 2]);
+            if (d < best) { best = d; k0 = k; }
+          });
+          return k0;
+        };
+        if (gpu) {
+          gpu.shapes.push(gpu.buffer(shape.globe ? globe3d() : solid3d(shape, found, edge, colorOf)));
           return;
         }
-        const target = rows[r].querySelector('.type');
-        const text = texts[r];
-        let i = 0;
-        const tick = setInterval(() => {
-          target.textContent = text.slice(0, ++i);
-          if (i >= text.length) {
-            clearInterval(tick);
-            setTimeout(() => {
-              rows[r].querySelector('.out').classList.remove('pending');
-              r += 1;
-              setTimeout(nextRow, 260);
-            }, 220);
-          }
-        }, 45);
+        shape.x = new Float32Array(N); shape.y = new Float32Array(N); shape.z = new Float32Array(N);
+        shape.c = new Uint8Array(N);
+        for (let i = 0; i < N; i++) {
+          const from = Math.random() < 0.6 ? edge : found;
+          const p = from[(Math.random() * from.length) | 0];
+          shape.x[i] = ((p % 400) + Math.random()) / 200 - 1;
+          shape.y[i] = (((p / 400) | 0) + Math.random()) / 200 - 1;
+          shape.z[i] = rand(-0.07, 0.07);
+          shape.c[i] = colorOf(p);
+        }
+      });
+
+      // ---- pools ----
+      const x = new Float32Array(N), y = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N);
+      const size = new Float32Array(N), rx = new Float32Array(N), ry = new Float32Array(N), depth = new Float32Array(N), lastY = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        size[i] = rand(1.2, small ? 2.1 : 2.6);
+        rx[i] = Math.random(); ry[i] = Math.random(); depth[i] = rand(0.08, 0.45);
       }
-      setTimeout(nextRow, 500);
+      const sparks = [];   // short-lived embers from impacts
+      const debris = [];   // tumbling code fragments
+      const rings = [];
+      const GLYPHS = ['{', '}', '</>', ';', '( )', '=>', '#', '[ ]', '&&'];
+
+      // ---- welcome: the first visit of a session opens on a greeting that detonates into the page ----
+      let intro = Boolean(gpu) && root.classList.contains('intro'), cam = intro ? 1 : 0;
+      if (!intro) root.classList.remove('intro');
+      const GREETING = { text: '', depth: 0.045 };
+      function buildGreeting() {
+        const ar = currentLang === 'ar';
+        const words = ar ? ['أهلاً', 'وسهلاً'] : ['Wel', 'come'];
+        const off = document.createElement('canvas');
+        off.width = off.height = 400;
+        const c = off.getContext('2d', { willReadFrequently: true });
+        const gap = ar ? 18 : 0;
+        let px0 = 120;
+        const width = () => { c.font = '700 ' + px0 + 'px Alexandria, "IBM Plex Sans Arabic", sans-serif'; return c.measureText(words[0]).width + c.measureText(words[1]).width + gap; };
+        while (width() > 384) px0 -= 2;
+        const total = width(), first = c.measureText(words[0]).width;
+        c.textBaseline = 'middle';
+        c.textAlign = ar ? 'right' : 'left';
+        const start = ar ? 200 + total / 2 : 200 - total / 2;
+        c.fillStyle = SAND; c.fillText(words[0], start, 200);
+        c.fillStyle = CLAY; c.fillText(words[1], start + (ar ? -1 : 1) * (first + gap), 200);
+        const px = c.getImageData(0, 0, 400, 400).data;
+        const solid = (p) => px[p * 4 + 3] > 140, found = [], edge = [];
+        for (let p = 1600; p < 158400; p++) if (solid(p)) {
+          found.push(p);
+          if (!solid(p - 2) || !solid(p + 2) || !solid(p - 800) || !solid(p + 800)) edge.push(p);
+        }
+        const colorOf = (p) => (px[p * 4 + 2] > 150 ? 0 : 2);
+        gpu.greeting = gpu.buffer(solid3d(GREETING, found, edge, colorOf));
+      }
+      function openPage() {
+        intro = false;
+        gpu.prevIsGreeting = true;
+        root.classList.remove('intro');
+        try { sessionStorage.setItem('welcomed', '1'); } catch (e) {}
+        const h1 = document.querySelector('.hero h1');
+        h1.classList.remove('in');
+        h1.getBoundingClientRect();
+        h1.classList.add('in');
+      }
+      function skipIntro() { if (intro && phase === 'in' && clock > 0.25) { phase = 'squeeze'; clock = 0.1; } }
+      const view = (sc) => {
+        const k = smooth(cam), m = (a, b) => a + (b - a) * k;
+        return { x: m(box0.x, W / 2), y: m(box0.y - sc, H * 0.47), s: m(box0.s, Math.min(W * 0.46, 600)) };
+      };
+
+      let W = 0, H = 0, dpr = 1, box0 = { x: 0, y: 0, s: 1 }, heroH = 1, haloDoc = { x: 0, y: 0, w: 0, h: 0 };
+      let active = gpu ? 0 : N, scrollSpeed = 0, lastScroll = scrollY, current = intro ? SHAPES.length - 1 : 0, phase = 'in', clock = 0, flash = 0, flashX = 0, flashY = 0, shake = 0;
+      let pointerX = 0, pointerY = 0, angle = 0, tiltX = 0, paused = false, lastBlast = 0, time = 0;
+
+      function measure() {
+        W = innerWidth; H = innerHeight;
+        dpr = Math.min(devicePixelRatio || 1, small ? 1.25 : 1.5);
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        glCanvas.width = canvas.width; glCanvas.height = canvas.height;
+        const s = stage.getBoundingClientRect();
+        box0 = { x: s.left + s.width / 2, y: s.top + scrollY + (s.height - 30) / 2, s: Math.min(s.width, s.height - 44) / 2 };
+        heroH = hero.offsetHeight;
+        const b = contactBtn.getBoundingClientRect();
+        haloDoc = { x: b.left + b.width / 2, y: b.top + scrollY + b.height / 2, w: b.width / 2, h: b.height / 2 };
+      }
+
+      const liftAt = (c) => {
+        const k = clamp(c / 1.15);
+        return k < 0.18 ? k * 60 : -Math.pow((k - 0.18) / 0.82, 2.2) * (H + box0.s);
+      };
+
+      function blast(cx, cy, power, reach) {
+        if (gpu && !reach) { // the shape itself goes off, from the point that was hit
+          gpu.power = power; gpu.twist = rand(0, 7); gpu.hit = [0, 0, 0.05]; gpu.freeLift = 0;
+        }
+        if (gpu && reach) gpu.shock = [cx, cy, 0, power];
+        const twist = rand(0, 7); // uneven lobes: a detonation, not a radar ring
+        for (let i = 0; i < active; i++) {
+          let dx = x[i] - cx, dy = y[i] - cy;
+          const d = Math.hypot(dx, dy) || 1;
+          if (reach && d > reach) continue;
+          const fall = reach ? 1 - d / reach : 1;
+          const a = Math.atan2(dy, dx) + rand(-0.5, 0.5);
+          const f = rand(IMPULSE[0], IMPULSE[1]) * power * (0.35 + 0.65 * fall) * (0.85 + 0.4 * Math.sin(a * 5 + twist) + 0.25 * Math.sin(a * 2 - twist));
+          vx[i] += Math.cos(a) * f - (dy / d) * rand(-180, 180);
+          vy[i] += Math.sin(a) * f + (dx / d) * rand(-180, 180);
+        }
+        const big = (small ? 210 : 460) * power;
+        rings.push({ x: cx, y: cy, r: big, t: 0, d: small ? 0.42 : 0.56 });
+        flash = 1; flashX = cx; flashY = cy;
+        shake = small ? 0 : power;
+        const count = Math.round((small ? 8 : 20) * power);
+        for (let i = 0; i < count && debris.length < 44; i++) {
+          const a = rand(0, Math.PI * 2), f = rand(260, 900) * (small ? 0.6 : 1);
+          debris.push({ x: cx, y: cy, vx: Math.cos(a) * f, vy: Math.sin(a) * f - 220, r: rand(0, 6), vr: rand(-7, 7), s: rand(13, small ? 22 : 34), g: GLYPHS[(Math.random() * GLYPHS.length) | 0], c: (Math.random() * 4) | 0, t: 0 });
+        }
+      }
+
+      function ember(px, py, dirX, dirY, speed) {
+        if (sparks.length > 420) return;
+        sparks.push({ x: px, y: py, vx: dirX * speed + rand(-60, 60), vy: dirY * speed + rand(-60, 60), t: 0, d: rand(0.35, 0.9), c: Math.random() < 0.6 ? 2 : 4 });
+      }
+
+      // an element lands: embers leave its lower edge
+      function impact(el) {
+        if (paused) return;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > H) return;
+        const n = small ? 16 : 44;
+        for (let i = 0; i < n; i++) {
+          const k = Math.random();
+          ember(r.left + r.width * k, r.bottom - 4, (k - 0.5) * 2, rand(-0.5, 0.35), rand(140, 460));
+        }
+      }
+
+      function setCaption() {
+        const s = SHAPES[current];
+        caption.innerHTML = (s.globe ? '' : '$ ') + s.text + (s.text.startsWith('ship') ? ' <b>✓ live</b>' : '');
+      }
+      function next() {
+        if (gpu) { gpu.prev = gpu.prevIsGreeting ? -2 : current; gpu.prevIsGreeting = false; gpu.prevLift = gpu.freeLift || 0; }
+        current = (current + 1) % SHAPES.length;
+        phase = 'in'; clock = 0;
+        setCaption();
+      }
+
+      // ---- simulation ----
+      function step(dt, scatter, gather, sc) {
+        clock += dt; time += dt;
+        const shape = intro ? GREETING : SHAPES[current];
+        if (!intro && cam > 0) cam = Math.max(0, cam - dt / 1.1);
+        const inHero = scatter < 0.6;
+        let squeeze = 1, lift = 0, free = false;
+        const cy = box0.y - sc;
+
+        if (inHero) {
+          if (phase === 'in' && clock > (intro ? 2.1 : 3.1)) { phase = shape.launch ? 'launch' : 'squeeze'; clock = 0; }
+          else if (phase === 'squeeze') {
+            squeeze = 1 - 0.2 * Math.pow(clamp(clock / 0.2), 3);
+            if (clock > 0.24) { const v = view(sc); blast(v.x, v.y, intro ? 1.35 : 1); phase = 'free'; clock = 0; if (intro) openPage(); }
+          } else if (phase === 'free') {
+            free = true;
+            if (clock > 0.5) next();
+          } else if (phase === 'launch') {
+            const k = clamp(clock / 1.15);
+            lift = liftAt(clock);
+            for (let n = small ? 1 : 3; n--;) ember(box0.x + rand(-14, 14), cy + box0.s * 0.8 + lift, rand(-0.25, 0.25), 1, rand(200, 560));
+            if (k >= 1) { blast(box0.x, Math.max(60, cy - box0.s), 0.75); if (gpu) gpu.freeLift = liftAt(9) / box0.s; phase = 'free'; clock = 0; }
+          }
+        }
+
+        if (gpu) gpu.shock[2] += dt;
+        if (gpu && (shape.spin || shape.launch) && phase !== 'free') angle += dt * 1.1;
+        else {
+          const turn = Math.round(angle / (Math.PI * 2)) * Math.PI * 2; // flat shapes settle facing the reader
+          const sway = gpu ? pointerX * 0.6 + Math.sin(time * 0.8) * 0.5 : pointerX * 0.55 + Math.sin(time * 0.7) * 0.22;
+          angle += (turn + sway * (intro ? 0.4 : 1) - angle) * dt * 3.2;
+        }
+        tiltX += (pointerY * 0.3 - tiltX) * dt * 4;
+        const ca = Math.cos(angle), sa = Math.sin(angle), ct = Math.cos(tiltX), st = Math.sin(tiltX);
+        const drag = Math.pow(small ? 0.945 : 0.955, dt * 60);
+        const S = box0.s * squeeze;
+        const count = scatter > 0.98 ? (gather > 0 ? HALO : DUST) : active;
+
+        for (let i = 0; i < Math.min(count, active); i++) {
+          if (free) {
+            vx[i] *= drag; vy[i] = vy[i] * drag + 160 * dt;
+          } else {
+            const px = shape.x[i], py = shape.y[i], pz = shape.z[i];
+            const x1 = px * ca + pz * sa, z1 = pz * ca - px * sa;
+            const y1 = py * ct - z1 * st, z2 = z1 * ct + py * st;
+            const persp = 2.6 / (2.6 + z2);
+            let tx = box0.x + x1 * S * persp;
+            let ty = cy + y1 * S * persp + lift + Math.sin(time * 1.6 + i) * 0.7;
+            if (scatter > 0) {
+              const span = H + 120;
+              const dx = rx[i] * W;
+              let dy = (ry[i] * span - sc * depth[i]) % span;
+              if (dy < 0) dy += span;
+              dy -= 60;
+              if (scatter > 0.98 && Math.abs(dy - lastY[i]) > span / 2) y[i] += dy - lastY[i]; // wrapped: jump, do not fly across
+              lastY[i] = dy;
+              const m = smooth(scatter);
+              tx += (dx - tx) * m; ty += (dy - ty) * m;
+            }
+            if (gather > 0) {
+              const a = rx[i] * Math.PI * 2 + time * (0.25 + depth[i]);
+              const spread = 10 + ry[i] * ry[i] * 26; // tight, so it never covers the text above
+              const g = smooth(gather);
+              tx += (haloDoc.x + Math.cos(a) * (haloDoc.w + spread) - tx) * g;
+              ty += (haloDoc.y - sc + Math.sin(a) * (haloDoc.h + spread) - ty) * g;
+            }
+            vx[i] += ((tx - x[i]) * SPRING - vx[i] * DAMP) * dt;
+            vy[i] += ((ty - y[i]) * SPRING - vy[i] * DAMP) * dt;
+          }
+          x[i] += vx[i] * dt; y[i] += vy[i] * dt;
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.t += dt; s.vx *= drag; s.vy = s.vy * drag + 520 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+          if (s.t > s.d) { sparks[i] = sparks[sparks.length - 1]; sparks.pop(); }
+        }
+        for (let i = debris.length - 1; i >= 0; i--) {
+          const s = debris[i];
+          s.t += dt; s.vx *= 0.995; s.vy += 620 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt;
+          if (s.y > H + 60 || s.t > 4) debris.splice(i, 1);
+        }
+        for (let i = rings.length - 1; i >= 0; i--) if ((rings[i].t += dt) > rings[i].d) rings.splice(i, 1);
+        flash = Math.max(0, flash - dt * 4.5);
+        shake = Math.max(0, shake - dt * 8);
+      }
+
+      function draw(scatter, gather) {
+        const jx = shake ? rand(-4, 4) * shake : 0, jy = shake ? rand(-4, 4) * shake : 0;
+        ctx.setTransform(dpr, 0, 0, dpr, jx * dpr, jy * dpr);
+        ctx.clearRect(-10, -10, W + 20, H + 20);
+
+        if (flash > 0) {
+          const r = (small ? 200 : 420) * (1.3 - flash * 0.5);
+          const g = ctx.createRadialGradient(flashX, flashY, 0, flashX, flashY, r);
+          g.addColorStop(0, 'rgba(255,197,138,' + 0.5 * flash + ')');
+          g.addColorStop(0.35, 'rgba(226,119,74,' + 0.26 * flash + ')');
+          g.addColorStop(1, 'rgba(226,119,74,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(flashX - r, flashY - r, r * 2, r * 2);
+        }
+        rings.forEach((k) => {
+          if (k.t <= 0) return;
+          const p = k.t / k.d, e = 1 - Math.pow(1 - p, 4);
+          ctx.beginPath();
+          ctx.arc(k.x, k.y, k.r * e, 0, Math.PI * 2);
+          ctx.lineWidth = 9 * Math.pow(1 - p, 2) + 0.5;
+          ctx.strokeStyle = 'rgba(236,140,99,' + 0.55 * (1 - p) + ')';
+          ctx.stroke();
+        });
+
+        // particles: dots at rest, hot streaks at speed, one path per colour
+        const dusty = scatter > 0.98;
+        const count = Math.min(active, dusty ? (gather > 0 ? HALO : DUST) : active);
+        const colors = SHAPES[current].c;
+        for (let c = 0; c < 5; c++) {
+          ctx.fillStyle = ctx.strokeStyle = COLORS[c];
+          ctx.lineWidth = 1.7;
+          ctx.beginPath();
+          let streak = false;
+          for (let i = 0; i < count; i++) {
+            const v = Math.abs(vx[i]) + Math.abs(vy[i]);
+            const hot = v > 900 ? 4 : v > 420 ? 2 : colors[i];
+            if (hot !== c) continue;
+            if (i >= DUST && scatter > 0.35 && gather <= 0 && rx[i] < (scatter - 0.35) * 1.6) continue; // thin out on the way down
+            if (v > 260) {
+              ctx.moveTo(x[i], y[i]);
+              ctx.lineTo(x[i] - vx[i] * 0.022, y[i] - vy[i] * 0.022);
+              streak = true;
+            } else {
+              ctx.globalAlpha = scatter > 0.35 && gather <= 0 ? (dusty ? 0.32 : 0.6) : 0.95;
+              ctx.fillRect(x[i], y[i], size[i], size[i]);
+            }
+          }
+          ctx.globalAlpha = 0.85;
+          if (streak) ctx.stroke();
+        }
+        sparks.forEach((s) => {
+          ctx.globalAlpha = 1 - s.t / s.d;
+          ctx.strokeStyle = COLORS[s.c];
+          ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 0.03, s.y - s.vy * 0.03); ctx.stroke();
+        });
+        debris.forEach((s) => {
+          ctx.globalAlpha = clamp(1.6 - s.t * 0.7) * 0.9;
+          ctx.save();
+          ctx.translate(s.x, s.y); ctx.rotate(s.r);
+          ctx.fillStyle = COLORS[s.c];
+          ctx.font = '500 ' + s.s + 'px "IBM Plex Mono", monospace';
+          ctx.fillText(s.g, 0, 0);
+          ctx.restore();
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      // ---- scroll-linked pieces ----
+      const projects = Array.from(document.querySelectorAll('.project'));
+      const process = document.querySelector('.process');
+      const steps = Array.from(process.children);
+      function scrollScene() {
+        projects.forEach((p) => {
+          const r = p.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > H + 200) return;
+          const k = clamp((r.top + r.height / 2 - H / 2) / H, -1, 1); // 1 below, 0 centred, -1 above
+          const enter = clamp(k * 1.7 - 0.25);
+          p.style.setProperty('--sy', (small ? 0 : k * 70).toFixed(1) + 'px');
+          p.style.setProperty('--ty', (small ? 0 : k * -50).toFixed(1) + 'px');
+          p.style.setProperty('--rx', (enter * 38).toFixed(2) + 'deg');
+          p.style.setProperty('--sc', (1 - enter * 0.14).toFixed(3));
+        });
+        const r = process.getBoundingClientRect();
+        const charge = clamp((H * 0.82 - r.top) / (Math.min(r.height, H * 0.5) + H * 0.12));
+        process.style.setProperty('--charge', charge.toFixed(3));
+        steps.forEach((li, i) => {
+          const lit = charge > (i + 0.5) / steps.length;
+          if (lit && !li.classList.contains('lit')) impact(li);
+          li.classList.toggle('lit', lit);
+        });
+      }
+
+      // ---- loop ----
+      let prev = 0, acc = 0, slow = 0;
+      function frame(now) {
+        if (paused) return;
+        requestAnimationFrame(frame);
+        const raw = (now - prev) / 1000;
+        prev = now;
+        if (raw > 0.024 && raw < 0.2) slow++; else slow = Math.max(0, slow - 2);
+        if (gpu && slow > 50 && gpu.count > GL_N * 0.3) { gpu.count = Math.round(gpu.count * 0.7); slow = 0; }
+        if (slow > 50 && active > N * 0.35) { active = Math.round(active * 0.7); slow = 0; }
+        acc = Math.min(acc + raw, 1 / 24);
+        const sc = scrollY;
+        const scatter = clamp(sc / (heroH * 0.65));
+        const gather = clamp((sc + H - haloDoc.y - 40) / (H * 0.3));
+        while (acc >= STEP) { step(STEP, scatter, gather, sc); acc -= STEP; }
+        scrollSpeed += (sc - lastScroll - scrollSpeed) * 0.35; lastScroll = sc;
+        if (gpu) gpuDraw(scatter, gather, sc, scrollSpeed);
+        draw(scatter, gather);
+        scrollScene();
+      }
+      function still() { // reduced motion: the shape, assembled, no movement; it scrolls away with the hero
+        const s = SHAPES[0];
+        for (let i = 0; i < N; i++) { x[i] = box0.x + s.x[i] * box0.s; y[i] = box0.y - scrollY + s.y[i] * box0.s; }
+        draw(0, 0);
+      }
+
+      measure();
+      if (!intro) setCaption();
+      addEventListener('langchange-page', () => { measure(); if (reduce) still(); });
+      addEventListener('resize', () => { measure(); if (reduce) still(); });
+      new ResizeObserver(() => { measure(); if (reduce) still(); }).observe(document.body);
+
+      if (reduce) {
+        toggle.hidden = true;
+        still();
+        addEventListener('scroll', still, { passive: true });
+        return;
+      }
+
+      root.classList.add('fx');
+      for (let i = 0; i < N; i++) { x[i] = rand(-0.2, 1.2) * W; y[i] = rand(-0.4, 1.4) * H; }
+
+      // ---- entrances: headings rise word by word, cards drop from above and below ----
+      function split(el) {
+        const words = el.textContent.trim().split(/\s+/);
+        el.textContent = '';
+        words.forEach((w, i) => {
+          const s = document.createElement('span');
+          s.className = 'word';
+          s.style.setProperty('--i', i);
+          s.style.setProperty('--tilt', (i % 2 ? 5 : -5) + 'deg');
+          s.textContent = w;
+          el.append(s, ' ');
+        });
+      }
+      const headings = document.querySelectorAll('.hero h1, .section-head h2, .contact-box h2');
+      headings.forEach(split);
+      addEventListener('langchange-page', () => headings.forEach(split));
+      const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        seen.unobserve(e.target);
+        e.target.classList.add('in');
+        if (e.target.classList.contains('drop')) setTimeout(() => impact(e.target), 330 + 90 * (e.target.style.getPropertyValue('--i') || 0));
+      }), { threshold: 0.2 });
+      headings.forEach((h) => seen.observe(h));
+      document.querySelectorAll('.service, .videos > li, .volunteer, .cert').forEach((el, i) => {
+        el.classList.add('drop');
+        el.style.setProperty('--i', i % 2);
+        el.style.setProperty('--from', (i % 2 ? 110 : -110) + 'px');
+        el.style.setProperty('--tilt', (i % 2 ? 3 : -3) + 'deg');
+        seen.observe(el);
+      });
+
+      // ---- project screenshots assemble from flying shards ----
+      const COLS = small ? 5 : 9, ROWS = small ? 4 : 6;
+      const assemble = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        assemble.unobserve(e.target);
+        const shot = e.target, img = shot.querySelector('img');
+        const done = () => { shot.classList.remove('waiting', 'assembling'); shards.remove(); };
+        const shards = document.createElement('span');
+        shards.className = 'shards';
+        shards.style.top = img.offsetTop + 'px';
+        shards.style.height = img.offsetHeight + 'px';
+        shards.style.gridTemplateColumns = 'repeat(' + COLS + ', 1fr)';
+        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+          const s = document.createElement('i');
+          const fx = c / (COLS - 1) - 0.5, fy = r / (ROWS - 1) - 0.5;
+          s.style.backgroundImage = 'url("' + img.currentSrc + '")';
+          s.style.backgroundSize = COLS * 100 + '% ' + ROWS * 100 + '%';
+          s.style.backgroundPosition = c / (COLS - 1) * 100 + '% ' + r / (ROWS - 1) * 100 + '%';
+          s.style.transform = 'translate3d(' + (fx * 620 + rand(-90, 90)) + 'px,' + (fy * 520 + rand(-120, 120)) + 'px,' + rand(-300, 420) + 'px) rotateX(' + rand(-200, 200) + 'deg) rotateY(' + rand(-200, 200) + 'deg)';
+          s.style.transitionDelay = Math.hypot(fx, fy) * 420 + rand(0, 120) + 'ms';
+          shards.append(s);
+        }
+        const start = () => {
+          shot.append(shards);
+          shot.classList.add('assembling');
+          shards.getBoundingClientRect(); // commit the scattered state before the transition starts
+          shards.classList.add('go');
+          setTimeout(() => impact(shot), 1050);
+          setTimeout(done, 1750);
+        };
+        img.decode().then(start, () => shot.classList.remove('waiting'));
+      }), { threshold: 0.3 });
+      document.querySelectorAll('.shot').forEach((shot) => {
+        const img = shot.querySelector('img');
+        if (!img) return;
+        img.loading = 'eager';
+        shot.classList.add('waiting');
+        assemble.observe(shot);
+      });
+
+      // ---- input ----
+      addEventListener('pointermove', (e) => { pointerX = e.clientX / W * 2 - 1; pointerY = e.clientY / H * 2 - 1; }, { passive: true });
+      document.addEventListener('click', (e) => {
+        if (paused) return;
+        if (intro) { skipIntro(); return; }
+        const cta = e.target.closest('.wa-link');
+        if (!cta && (e.target.closest('a, button, video, input, summary') || String(getSelection()))) return;
+        const now = performance.now();
+        if (now - lastBlast < 700) return;
+        lastBlast = now;
+        blast(e.clientX || W / 2, e.clientY || H / 2, cta ? 1 : 0.8, small ? 260 : 560);
+        if (scrollY < heroH * 0.3 && phase === 'in' && clock > 1.6) { // assembled: the hit sets the whole shape off
+          if (gpu) {
+            const inside = Math.hypot(e.clientX - box0.x, e.clientY - (box0.y - scrollY)) < box0.s * 1.3;
+            gpu.power = 1; gpu.twist = rand(0, 7); gpu.freeLift = 0;
+            gpu.hit = inside ? [(e.clientX - box0.x) / box0.s, (e.clientY - box0.y + scrollY) / box0.s, -0.15] : [0, 0, 0.05];
+          }
+          phase = 'free'; clock = 0;
+        }
+        for (let i = 0; i < 60; i++) { const a = rand(0, 7); ember(e.clientX, e.clientY, Math.cos(a), Math.sin(a), rand(200, 760)); }
+      });
+      toggle.addEventListener('click', () => {
+        paused = !paused;
+        toggle.setAttribute('aria-pressed', String(paused));
+        root.classList.toggle('fx', !paused);
+        if (gpu) glCanvas.hidden = paused;
+        if (paused) ctx.clearRect(0, 0, W, H);
+        else { prev = performance.now(); requestAnimationFrame(frame); }
+      });
+      glCanvas.addEventListener('webglcontextlost', () => { glCanvas.hidden = true; root.classList.remove('intro'); });
+      const begin = () => requestAnimationFrame((t) => { prev = t; requestAnimationFrame(frame); });
+      if (intro) {
+        ['keydown', 'wheel', 'touchmove'].forEach((n) => addEventListener(n, skipIntro, { passive: true }));
+        const font = document.fonts.load('700 80px Alexandria', currentLang === 'ar' ? 'أهلاً وسهلاً' : 'Welcome');
+        Promise.race([font, new Promise((r) => setTimeout(r, 900))]).catch(() => {}).then(() => { buildGreeting(); begin(); });
+      } else begin();
     })();
   </script>
 </body>
